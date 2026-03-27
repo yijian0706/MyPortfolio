@@ -332,17 +332,40 @@ export default function Home() {
               I'm always interested in hearing about new projects and opportunities. Feel free to reach out!
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <a href="mailto:ahyuan584@gmail.com" className="flex items-center gap-2">
-                  <Mail size={16} />
-                  Email Me
-                </a>
-              </Button>
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                <a href="tel:01119827665" className="flex items-center gap-2">
-                  Call Me
-                </a>
-              </Button>
+              <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
+  <a 
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=ahyuan584@gmail.com" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    className="flex items-center gap-2"
+  >
+    <Mail size={16} />
+    Email Me
+  </a>
+</Button>
+              <Button variant="outline" className="border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10">
+  <a 
+    href="https://wa.me/601119827665" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    className="flex items-center gap-2"
+  >
+    {/* You can add a WhatsApp icon here if you have Lucide-react or similar installed */}
+    <svg 
+      viewBox="0 0 24 24" 
+      width="16" 
+      height="16" 
+      stroke="currentColor" 
+      strokeWidth="2" 
+      fill="none" 
+      strokeLinecap="round" 
+      strokeLinejoin="round"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.4 8.38 8.38 0 0 1 3.8.9L21 3.5Z" />
+    </svg>
+    WhatsApp Me
+  </a>
+</Button>
             </div>
             <div className="flex gap-6 justify-center mt-8">
               <a
