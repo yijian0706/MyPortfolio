@@ -109,7 +109,7 @@ export default function Home() {
         <div
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478829385/5zDWwhWjaRnCjw3XEKJ8ew/hero-background-hhdznRFAjbVkjoMrQdZVF3.webp')`,
+            backgroundImage: `url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478829385/5zDWwhWjaRnCjw3XEKJ8ew/hero-background-blue-gjkSkEYeep6JVZXd7PRJDk.webp')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundAttachment: "fixed"
