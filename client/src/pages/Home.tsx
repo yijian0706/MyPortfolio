@@ -346,7 +346,7 @@ export default function Home() {
             </div>
             <div className="flex gap-6 justify-center mt-8">
               <a
-                href="https://github.com"
+                href="https://github.com/yijian0706"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
@@ -354,7 +354,7 @@ export default function Home() {
                 <Github size={24} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/jian-yi-45ab85360/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
