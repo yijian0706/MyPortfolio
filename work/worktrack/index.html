@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><!--head--></head>
+<body class="worktrack">
+<!--header-->
+<main id="main" class="case">
+<div class="say">
+<h1>WorkTrack</h1>
+<p class="intro">Clock in from your phone. The server measures how far you are from the office and marks the record on-site or remote.</p>
+<p class="facts">April 2026, redesigned and rebuilt in December. Next.js, Express, MySQL.</p>
+</div>
+<figure><img src="/img/worktrack-team.webp" alt="Team screen with staff pinned on a white model of the streets around the office" width="2880" height="1800"><figcaption>The team at 14:20. The streets are real, from OpenStreetMap. The names and hours are sample data.</figcaption></figure>
+<section><h2>The office, not a map widget</h2><p>The only place that matters is the 200 metres around the door, so I built that place: a white model of the real streets, with the office in black and the limit drawn as a line. You see at once if you are inside it.</p></section>
+
+<figure><div class="trio"><img src="/img/worktrack-phone.webp" alt="Phone screen with hours worked and a slide to clock out" width="1125" height="2436" loading="lazy"><img src="/img/worktrack-phone-off.webp" alt="Time off screen with three days picked in a calendar" width="1125" height="2436" loading="lazy"><img src="/img/worktrack-phone-team.webp" alt="Team screen on a phone" width="1125" height="2436" loading="lazy"></div></figure>
+<section><h2>The distance is decided on the server</h2><p>The phone only sends its position. The server works out the distance, whether this is a clock-in or a clock-out, and whether it is late. Staff see their own days. Admins see everyone and answer time off requests, and each admin route checks the role first.</p></section>
+<p class="back"><a class="btn line" href="{{site}}/#work">All work</a></p>
+</main>
+<!--footer-->
+</body>
+</html>

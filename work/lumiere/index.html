@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><!--head--></head>
+<body class="lumiere">
+<!--header-->
+<main id="main" class="case">
+<div class="say">
+<h1>Lumière</h1>
+<p class="intro">A skincare shop with a stock room behind it: accounts, a bag, checkout, rewards, orders and an admin side.</p>
+<p class="facts">June 2026, redesigned and rebuilt in December. React, Express, MySQL.</p>
+</div>
+<div class="bleed"><img src="/img/lumiere-day.webp" alt="Six coloured glass bottles on a white table in morning light" width="2400" height="1350"></div>
+<section><h2>The sun is the design</h2><p>The name means light, so the products are coloured glass and the sun shines through them. On the home page it moves from morning to evening as you scroll, and the colours sweep across the table. The bottles do not exist. I modelled them in code and path traced every picture.</p></section>
+
+<div class="bleed"><img src="/img/lumiere-shelf.webp" alt="The shop: cleanser, toner, serum, cream, oil and sun cream with prices" width="2880" height="2320" loading="lazy"></div>
+<section><h2>The server decides the price</h2><p>In the first version the browser sent the total and the server believed it. Now it sends product ids and quantities, and nothing else. Prices, shipping and discounts are worked out on the server, and every admin action checks who is asking.</p></section>
+
+<figure class="duo"><img src="/img/lumiere-checkout.webp" alt="Checkout with the address form and order summary" width="1440" height="900" loading="lazy"><img src="/img/lumiere-stock.webp" alt="Stock room with low items marked in red" width="1440" height="900" loading="lazy"><figcaption>Checkout and stock room. The names and orders are sample data.</figcaption></figure>
+<section><h2>Two people, one last bottle</h2><p>An order, its stock and its reward code change together or not at all. When two people go for the last bottle, one gets it and the other is told it has just sold out. There is a test for that race.</p></section>
+<p class="back"><a class="btn line" href="{{site}}/#work">All work</a></p>
+</main>
+<!--footer-->
+</body>
+</html>
