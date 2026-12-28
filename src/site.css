@@ -29,7 +29,7 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .fill { fill: currentColor; stroke: none }
 
 /* header: white in difference mode reads on every colour below it */
-.top { position: fixed; inset: 0 0 auto; z-index: 50; height: 4.5rem; padding-inline: var(--edge); display: flex; align-items: center; justify-content: space-between; color: #fff; mix-blend-mode: difference; pointer-events: none; transition: translate .35s }
+.top { position: fixed; inset: 0 0 auto; z-index: 50; height: 4.5rem; padding-inline: max(var(--edge), 50% - 37.5rem); display: flex; align-items: center; justify-content: space-between; color: #fff; mix-blend-mode: difference; pointer-events: none; transition: translate .35s }
 .top.away:not(:focus-within) { translate: 0 -100% }
 .top.solid { mix-blend-mode: normal; background: #0c0d0f }
 .top > * { pointer-events: auto }
@@ -48,31 +48,40 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 
 /* big words behind glass */
 .glass { position: relative; height: 100svh; min-height: 36rem; overflow: clip; background: var(--bg); color: var(--fg) }
-.dark { --bg: #0c0d0f; --fg: #f3f4f6; --dim: #a4a8b0 }
 .giant { position: absolute; inset: 0; display: grid; place-content: center; padding-bottom: 3svh; text-align: center; white-space: nowrap; font-size: 20vw; font-weight: 750; font-stretch: 125%; letter-spacing: -.036em; line-height: .88 }
 .glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s }
 .ready canvas { opacity: 1 }
 .foot { position: absolute; z-index: 1; inset: auto var(--edge) 2.5rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; pointer-events: none }
 .foot a { pointer-events: auto }
 .foot p { font-size: 1.25rem; line-height: 1.4; max-width: 27rem; font-weight: 450; text-wrap: balance }
-#contact .foot { bottom: 5.5rem }
-.legal { position: absolute; z-index: 1; inset: auto var(--edge) 1.75rem; display: flex; justify-content: space-between; font-size: .9375rem; color: var(--dim); font-variant-numeric: tabular-nums }
 
-/* one project per screen */
-.ch { position: relative; height: 100svh; min-height: 40rem; overflow: clip; background: var(--bg); color: var(--fg) }
-.say { position: relative; z-index: 1; padding: 6.5rem 1rem 0; display: grid; justify-items: center; text-align: center }
+/* home: who, then the work */
+.home .hero { padding-block: 11rem 5.5rem }
+.hero h1 { font-size: 4rem; max-width: 17em }
+.home .hero p { font-size: 1.3125rem; line-height: 1.45; color: var(--dim); max-width: 40rem; margin-block: 1.5rem 2rem }
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2rem }
+.card { text-decoration: none }
+.shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: clip; border-radius: .75rem }
+.shot img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0 }
+.shot img + img { opacity: 0; transition: opacity .35s }
+@media (hover: hover) { .card:hover img + img { opacity: 1 } }
+.card:focus-visible img + img { opacity: 1 }
+.card h3 { font-size: 1.5rem; margin-top: 1.25rem }
+.card p { max-width: 34rem; margin-top: .375rem }
+.tech { color: var(--dim); font-size: .9375rem }
+
+/* contact */
+.end { padding-block: 7rem 1.75rem; background: var(--bg); color: var(--fg); --bg: #0c0d0f; --fg: #f3f4f6; --dim: #a4a8b0 }
+.end p { font-size: 1.25rem; margin-block: .75rem 2rem }
+.legal { margin-top: 6rem; display: flex; justify-content: space-between; font-size: .9375rem; color: var(--dim); font-variant-numeric: tabular-nums }
+
+/* case page titles */
+.say { padding: 6.5rem 1rem 0; display: grid; justify-items: center; text-align: center }
 .say > p { font-size: 1.1875rem; margin-top: .75rem; max-width: 44rem; text-wrap: balance }
 .say .acts { margin-top: 1.5rem; justify-content: center }
-.open { --bg: #050608; --fg: #f3f4f5; height: 280svh; background: var(--bg) }
-.open .ch { position: sticky; top: 0 }
-.open canvas { position: absolute; inset: 0; width: 100%; height: 100% }
-.floor { position: absolute; inset: auto 0 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100% }
-.ch.pearla .floor { top: 14% }
-.ch.worktrack .floor { inset: 20rem auto auto 50%; translate: -50% 0; width: min(78rem, 100% - 2 * var(--edge)); height: auto; border-radius: 1.25rem; box-shadow: 0 2rem 5rem #12323c40 }
-.phone { position: absolute; top: 27rem; right: max(5.5rem, 50% - 42rem); width: 16rem; height: auto; border-radius: 2rem; box-shadow: 0 0 0 .375rem #0c0d0f, 0 2rem 4rem #12323c66 }
 
 /* systems: one real day */
-.systems { background: var(--bg); color: var(--fg); padding-block: 8rem }
+.systems { padding-block: 8rem }
 .lead { font-size: 1.1875rem; margin-top: .75rem; color: var(--dim) }
 .chart { --now: 12; --side: 28rem; position: relative; margin-top: 5rem }
 .hours { display: flex; justify-content: space-between; margin-left: var(--side); font-size: .875rem; color: var(--dim); font-variant-numeric: tabular-nums; padding-bottom: 1rem }
@@ -83,12 +92,12 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .lane i { position: absolute; top: .5rem; height: 1rem }
 .ticks { inset-inline: 0; background: repeating-linear-gradient(90deg, #8a8f98 0 .125rem, transparent 0 calc(100% / 144)) }
 .any { inset-inline: 0; border-bottom: .125rem dotted #6b7079; height: .5rem !important }
-.bar { left: calc(var(--at) / 24 * 100%); width: calc((var(--to) - var(--at)) / 24 * 100%); background: #3a3e46; border-radius: 1rem }
-.dot { left: calc(var(--at) / 24 * 100%); width: 1rem; margin-left: -.5rem; border-radius: 50%; background: #fff }
+.bar { left: calc(var(--at) / 24 * 100%); width: calc((var(--to) - var(--at)) / 24 * 100%); background: #c3c6cc; border-radius: 1rem }
+.dot { left: calc(var(--at) / 24 * 100%); width: 1rem; margin-left: -.5rem; border-radius: 50%; background: var(--fg) }
 .lane em { position: absolute; top: 1.875rem; left: calc(var(--at, 0) / 24 * 100%); font-style: normal; font-size: .9375rem; white-space: nowrap; font-variant-numeric: tabular-nums }
 .lane em[style] { translate: -50% 0 }
-.now { position: absolute; top: 0; bottom: 0; left: calc(var(--side) + (100% - var(--side)) * var(--now) / 24); width: .0625rem; background: #fff; pointer-events: none }
-.now b { position: absolute; top: -1.875rem; left: 50%; translate: -50% 0; background: #fff; color: #0c0d0f; font-size: .875rem; font-weight: 600; line-height: 1.6; padding: 0 .625rem; border-radius: 1rem; font-variant-numeric: tabular-nums }
+.now { position: absolute; top: 0; bottom: 0; left: calc(var(--side) + (100% - var(--side)) * var(--now) / 24); width: .0625rem; background: var(--fg); pointer-events: none }
+.now b { position: absolute; top: -1.875rem; left: 50%; translate: -50% 0; background: var(--fg); color: var(--bg); font-size: .875rem; font-weight: 600; line-height: 1.6; padding: 0 .625rem; border-radius: 1rem; font-variant-numeric: tabular-nums }
 
 /* experience */
 .exp { padding-block: 8rem }
@@ -137,14 +146,11 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
   .chart article > div:first-child { background: var(--bg); position: relative; z-index: 1 }
   dl div { grid-template-columns: 10rem 1fr 14rem }
   .kit div { grid-template-columns: 10rem 1fr }
-  .ch.worktrack { height: 56rem }
-  .phone { right: 2rem; top: 24rem }
   .trio img { width: 13rem; border-radius: 1.5rem }
   .case .trio { gap: 1.5rem }
   .float { right: auto; left: 50%; top: auto; bottom: 1rem; translate: -50% 0; grid-auto-flow: column; transition: translate .4s, visibility .4s }
   .home:not(.past) .float, .lost:not(.past) .float { translate: -50% 6rem; visibility: hidden }
-  #contact .foot { bottom: 8.5rem }
-  .legal { bottom: 5.25rem }
+  .end { padding-bottom: 5.5rem }
 }
 @media (max-width: 760px) {
   h1, h2 { font-size: 2.375rem }
@@ -160,12 +166,12 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
   .foot p { font-size: 1.1875rem }
   .say { padding-top: 5.5rem }
   .say > p { font-size: 1.125rem }
-  .open { height: 230svh }
-  .ch.worktrack { height: 100svh }
-  .floor, .ch.pearla .floor { height: 66%; top: auto }
-  .ch.pearla .floor { object-position: 88% 100% }
-  .ch.worktrack .floor { inset: 50% auto auto 0; translate: 0 0; width: 200%; max-width: none; border-radius: 0; box-shadow: none }
-  .phone { left: 50%; right: auto; top: 20.5rem; translate: -50% 0; width: 15rem }
+  .home .hero { padding-block: 7.5rem 3.5rem }
+  .hero h1 { font-size: 2.5rem }
+  .home .hero p { font-size: 1.1875rem }
+  .work { grid-template-columns: 1fr; gap: 3rem }
+  .end { padding-top: 5rem }
+  .legal { margin-top: 4rem }
   .systems, .exp { padding-block: 5rem }
   .chart { margin-top: 4rem }
   .exp article { margin-top: 3rem }
@@ -185,5 +191,4 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
   html { scroll-behavior: auto }
   *, ::before, ::after { transition: none !important }
   @view-transition { navigation: none }
-  .open { height: auto }
 }

@@ -30,19 +30,3 @@ if (hero) new IntersectionObserver(([e]) => document.body.classList.toggle('past
 
 // Without WebGL the big words stay as plain text.
 for (const box of $$('.glass')) near(box, () => import('./glass.js').then(m => m.glass(box, calm)).catch(console.error));
-
-const open = $('.open');
-if (open) near(open, () => {
-  const c = $('.open canvas'), g = c.getContext('2d'), LAST = 47, shots = [];
-  const size = () => { const k = Math.min(devicePixelRatio, 2); c.width = c.clientWidth * k; c.height = c.clientHeight * k; draw(); };
-  function draw() {
-    const { top, height } = open.getBoundingClientRect(), run = height - innerHeight, u = calm || run <= 0 ? 1 : Math.min(1, Math.max(0, -top / run));
-    let i = Math.round(Math.min(1, u * 1.15) * LAST); while (i > 0 && !shots[i]?.naturalWidth) i--; // not loaded yet: the closest earlier one
-    const s = shots[i]; if (!s?.naturalWidth) return;
-    // The headset fills about half of the frame; fit that part under the text.
-    const W = c.width, H = c.height, f = Math.min(W * .9 / (s.naturalWidth * .68), H * .54 / (s.naturalHeight * .46)), w = s.naturalWidth * f, h = s.naturalHeight * f;
-    g.fillStyle = '#050608'; g.fillRect(0, 0, W, H); g.drawImage(s, W / 2 - w * .55, H * .67 - h * .49, w, h);
-  }
-  for (let i = 0; i <= LAST; i++) { if (calm && i < LAST && i) continue; const s = new Image(); s.onload = draw; s.src = `/veil/${String(i).padStart(2, '0')}.webp`; shots[i] = s; }
-  size(); addEventListener('resize', size); if (!calm) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
-});
