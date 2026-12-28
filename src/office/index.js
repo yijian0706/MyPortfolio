@@ -16,7 +16,7 @@ const TEAM = [ // the order gives everyone their room
 const middle = ({ x, z }, y = 0) => ({ x: (x[0] + x[1]) / 2, y: y + .5, z: (z[0] + z[1]) / 2 });
 // What the camera frames in each data-room, and what time it is there. See look() in office.js.
 const SHOTS = {
-  house: { hour: 9, name: 'Good morning', x: 3.8, y: 2, z: -1, span: 25, yaw: .42, pitch: .66 },
+  house: { hour: 9, name: 'Good morning', x: 5.2, y: 3.4, z: -1, span: 25, yaw: .42, pitch: .66 },
   builder: { hour: 10.2, name: "Builder's room", ...middle(ROOMS[0], RISE), span: 8.6, yaw: .5, pitch: .72 },
   stylist: { hour: 11.5, name: "Stylist's room", ...middle(ROOMS[5]), span: 8, yaw: -.42, pitch: .74 },
   student: { hour: 13, name: "Student's room", ...middle(ROOMS[4]), span: 8, yaw: .5, pitch: .74 },

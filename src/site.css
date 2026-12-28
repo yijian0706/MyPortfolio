@@ -73,7 +73,7 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .who:hover small, .who[aria-pressed=true] small { color: #d5d8dd }
 .who:focus-visible { outline: 0 }
 .who:focus-visible .tag { outline: .1875rem solid #2f6bff; outline-offset: .125rem }
-.hud { position: absolute; right: max(var(--edge), 50vw - 37.5rem); bottom: 1.75rem; padding: .375rem 1rem; border-radius: 99rem; background: var(--ink); color: #fff; font-size: .9375rem; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .5s }
+.hud { position: absolute; right: max(var(--edge), 50vw - 37.5rem); bottom: .75rem; padding: .375rem 1rem; border-radius: 99rem; background: var(--ink); color: #fff; font-size: .9375rem; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .5s }
 .ready .hud { opacity: 1 }
 .hud b { font-weight: 600; margin-right: .375rem }
 
@@ -83,7 +83,7 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .home section { padding-block: 45svh 40svh; scroll-margin-top: -32svh }
 .home .hero { min-height: 100svh; padding-block: 5rem 3rem; display: grid; align-items: center }
 .hero h1 { font-size: 2.875rem; max-width: 27rem }
-.home .hero p { font-size: 1.0625rem; line-height: 1.5; max-width: 25rem; margin-top: -.25rem }
+.home .hero p { font-size: 1.0625rem; line-height: 1.5; max-width: 22.5rem; margin-top: -.25rem }
 .home .hero .acts { margin-top: .5rem }
 .note, .card, .screens figure { background: #fff; border-radius: 1.25rem }
 .note { padding: 2rem }
@@ -169,7 +169,7 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
   .room { --col: 24rem }
   .col { width: 26rem }
   .hero h1 { font-size: 2.375rem }
-  .home .hero p { max-width: 21rem }
+  .home .hero p { max-width: 18.5rem }
   .jobs div, .exp dl div { grid-template-columns: 1fr }
   dd + dd { grid-column: auto }
   .kit div { grid-template-columns: 10rem 1fr }
