@@ -164,7 +164,7 @@ export function createOffice({ canvas, room, team, calm }) {
   }
 
   // ---------- camera: drag turns the office all the way round, right button or two fingers move it, wheel or pinch zooms
-  const HOME_VIEW = { yaw: .29, pitch: .783, zoom: 1, x: 0, z: 0 }, eye = { ...HOME_VIEW }; // x, z = the spot on the floor in the middle
+  const HOME_VIEW = { yaw: room.clientWidth < 700 ? .95 : .29, pitch: .783, zoom: 1, x: 0, z: 0 }, eye = { ...HOME_VIEW }; // x, z = the spot on the floor in the middle
   const R = new THREE.Vector3(), U = new THREE.Vector3(), v = new THREE.Vector3(), view = { s: 0, ax: 0, ay: 0 }; let size = [0, 0], sharp = 1.35, late = 0, cx = 0, cy = 0;
   const outline = [[L, BACK, RISE], [WING, BACK, RISE], [L, HALL[1], RISE], [WING, HALL[1], RISE], [L, FRONT, 0], [WING, FRONT, 0]].map(([x, z, y]) => [x + (x < 0 ? -.3 : .3), z + (z > 0 ? .3 : z === BACK ? -.3 : 0), y]);
   const flat = (x, y, z) => { v.set(x, y, z); return [v.dot(R), v.dot(U)]; }, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -209,9 +209,10 @@ export function createOffice({ canvas, room, team, calm }) {
   canvas.addEventListener('dblclick', () => Object.assign(eye, HOME_VIEW));
   // walk the camera to whoever is picked, and back to the whole house afterwards
   let aim = null;
+  if (!calm) { eye.zoom = 3; const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); aim = true; } }, { threshold: .45 }); o.observe(room); } // opens close up, then steps back
   function follow(dt) {
     if (!aim) return;
-    const p = people.find(p => p.picked), [x, z, zoom] = p ? [p.pos[0] - (L + WING) / 2, p.pos[1] - (BACK + FRONT) / 2, 2.4] : [0, 0, 1], k = calm ? 1 : 1 - Math.exp(-dt * 3);
+    const p = people.find(p => p.picked), [x, z, zoom] = p ? [p.pos[0] - (L + WING) / 2, p.pos[1] - (BACK + FRONT) / 2, 2.4] : [0, 0, 1], k = calm ? 1 : 1 - Math.exp(-dt * (p ? 3 : 2));
     eye.x += (x - eye.x) * k; eye.z += (z - eye.z) * k; eye.zoom += (zoom - eye.zoom) * k;
     if (!p && Math.abs(eye.zoom - 1) < .005) aim = null;
   }
@@ -253,9 +254,10 @@ export function createOffice({ canvas, room, team, calm }) {
     if (!seen || now - before < (hands.size ? 15 : calm ? 500 : document.hasFocus() ? 31 : 48)) return;
     const dt = Math.min(.1, (now - before) / 1000); before = now;
     if (sharp > 1 && document.hasFocus() && (late = Math.max(0, late + (dt > .06 ? 1 : -.5))) > 40) { sharp = 1; size = [0, 0]; } // a slow computer draws fewer dots instead of stuttering
-    step(dt); draw(dt); onFrame();
+    for (let i = 0; i < pace; i++) step(dt);
+    draw(dt); onFrame(dt);
   }
-  let started = false;
+  let started = false, pace = 1;
   return {
     // states: { id: { busy, waiting, picked } }
     set(states) {
@@ -265,7 +267,8 @@ export function createOffice({ canvas, room, team, calm }) {
     doing: id => people.find(p => p.a.id === id)?.doing || '',
     onFrame: f => { onFrame = f; },
     peek: () => ({ eye: { ...eye }, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, people: people.map(p => ({ id: p.a.id, pos: p.pos, seated: p.seated, speed: p.speed, doing: p.doing, key: p.key })) }),
-    hour, time: h => { fixed = h; litAt = -9; for (const p of people) if (!p.busy) p.left = 0; },
+    hour, time: (h, keep) => { fixed = h; litAt = -9; if (!keep) for (const p of people) if (!p.busy) p.left = 0; }, // keep: nobody drops what they are doing
+    pace: n => { pace = n; },
     view: v => Object.assign(eye, v),
     skip(seconds) { for (let i = 0; i < seconds * 30; i++) step(1 / 30); },
   };

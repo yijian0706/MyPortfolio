@@ -1,5 +1,5 @@
 // The office from my own computer, without the parts that talk to real agents: only the house, its people and the clock.
-import { shift } from './day.js';
+import { shift, wishes } from './day.js';
 import { createOffice } from './office.js';
 
 const TEAM = [ // the order gives everyone their room
@@ -36,11 +36,22 @@ export function openOffice(house, calm) {
     card.querySelector('img').src = `/img/team/${a.img}-wave.webp`;
     card.querySelector('h3').textContent = a.name; card.querySelector('.job').textContent = a.job;
   }
-  let moved = false;
-  clock.oninput = () => { moved = true; office.time(+clock.value); states(); };
+  // A whole day in under a minute, slower during the meeting, then back to the real time.
+  let moved = false, left = 0;
+  const play = $('.play');
+  function run(hours) { left = hours; office.pace(hours ? 6 : 1); play.textContent = hours ? 'Pause' : 'Play the day'; }
+  play.hidden = calm;
+  play.onclick = () => { moved = true; run(left ? 0 : 24); };
+  function advance(dt) {
+    const was = office.hour(), go = Math.min(left, dt * (shift(0, was).meeting ? .07 : .55)), h = (was + go) % 24;
+    if (left - go < .001) { run(0); moved = false; office.time(null); return; }
+    left -= go; clock.value = h; office.time(h, wishes(h) === wishes(was));
+  }
+  clock.oninput = () => { moved = true; run(0); office.time(+clock.value); states(); };
   card.querySelector('button').onclick = () => pick(null);
   house.addEventListener('keydown', e => { if (e.key === 'Escape' && picked) pick(null); });
-  office.onFrame(() => {
+  office.onFrame(dt => {
+    if (left) advance(dt);
     const h = office.hour(), now = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h * 60 % 60)).padStart(2, '0')}`;
     if (time.textContent !== now) { time.textContent = now; clock.setAttribute('aria-valuetext', now); if (!moved) clock.value = h; states(); }
     for (const a of TEAM) { const t = office.doing(a.id); if (a.line.textContent !== t) a.line.textContent = t; }

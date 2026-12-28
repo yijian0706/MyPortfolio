@@ -36,8 +36,8 @@ export function sky(h) {
   const [, sun, sunColor, x, y, air, airColor, dark, near, far, glass] = a.map((v, k) => mix(v, b[k], u));
   return { sun, sunColor, x, y, air, airColor, dark, near, far, glass };
 }
-// What the page plays back: desk work in office hours, all together at three. Each half hour somebody else is busy.
+// What the page plays back: desk work in office hours, all together at three. Every hour and a half somebody else is busy.
 export function shift(i, h) {
   const meeting = h >= 15 && h < 15.5, open = h >= 9 && h < 18 && !(h >= 12 && h < 13.5);
-  return { meeting, busy: open && !meeting && (i * 5 + Math.floor(h * 2) * 3) % 7 < 4 };
+  return { meeting, busy: open && !meeting && (i * 5 + Math.floor(h / 1.5) * 3) % 7 < 4 };
 }
