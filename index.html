@@ -3,42 +3,25 @@
 <head><!--head--></head>
 <body class="home">
 <!--header-->
-<main id="main">
-
-<section class="hero wrap" aria-label="Introduction">
-  <h1>Tan Yi Jian builds websites, and the systems that keep them running.</h1>
-  <p>Full stack developer in Malaysia. Web developer at an SEO agency since 2026, open to full-time roles and freelance projects.</p>
-  <div class="acts"><a class="btn" href="https://wa.me/601119827665" target="_blank" rel="nofollow noopener noreferrer">WhatsApp me</a><a class="btn line" href="https://github.com/yijian0706" target="_blank" rel="nofollow noopener noreferrer">GitHub</a></div>
-  <div class="team">
-  <a class="toy builder" href="#office" data-who="builder" aria-label="Meet the builder in the office"><img src="/img/team/builder-work.webp" alt=""><img src="/img/team/builder-wave.webp" alt=""><span aria-hidden="true">I build the sites.</span></a>
-  <a class="toy tech" href="#office" data-who="tech" aria-label="Meet the tech in the office"><img src="/img/team/tech-work.webp" alt=""><img src="/img/team/tech-wave.webp" alt=""><span aria-hidden="true">I keep the servers up.</span></a>
-  <a class="toy stylist" href="#office" data-who="stylist" aria-label="Meet the stylist in the office"><img src="/img/team/stylist-work.webp" alt=""><img src="/img/team/stylist-wave.webp" alt=""><span aria-hidden="true">I choose the colours.</span></a>
-  <a class="toy chief" href="#office" data-who="chief" aria-label="Meet the chief in the office"><img src="/img/team/chief-work.webp" alt=""><img src="/img/team/chief-wave.webp" alt=""><span aria-hidden="true">I check everyone's work.</span></a>
-  <a class="toy checker" href="#office" data-who="checker" aria-label="Meet the checker in the office"><img src="/img/team/checker-work.webp" alt=""><img src="/img/team/checker-wave.webp" alt=""><span aria-hidden="true">I find what is broken.</span></a>
-  <a class="toy student" href="#office" data-who="student" aria-label="Meet the student in the office"><img src="/img/team/student-work.webp" alt=""><img src="/img/team/student-wave.webp" alt=""><span aria-hidden="true">I read, then I teach them.</span></a>
-  <a class="toy rebuilder" href="#office" data-who="rebuilder" aria-label="Meet the rebuilder in the office"><img src="/img/team/rebuilder-work.webp" alt=""><img src="/img/team/rebuilder-wave.webp" alt=""><span aria-hidden="true">I bring old sites back.</span></a>
-  </div>
-</section>
-
-<section class="house" id="office" aria-labelledby="office-title">
-  <div class="wrap">
-    <h2 id="office-title">My AI office</h2>
-    <p>Seven Claude Code agents work for me, and this is the 3D office I built to watch them. Here it plays back a normal day. Drag to look around, and pick someone to see what they do.</p>
-  </div>
+<div class="stage">
   <div class="room">
-    <img class="poster" src="/img/office-day.webp" alt="A cutaway house with seven studios, a meeting room and a garden" width="1600" height="1000" loading="lazy">
     <canvas aria-hidden="true"></canvas>
     <div class="people"></div>
   </div>
-  <aside class="badge" aria-live="polite" hidden>
-    <img src="/img/team/chief-wave.webp" alt="" width="264" height="550" loading="lazy"><div><h3></h3><p class="job"></p><p class="doing"></p></div>
-    <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </aside>
-  <div class="wrap day"><button class="btn play" type="button">Play the day</button><input id="hour" aria-label="Time of day" type="range" min="0" max="23.9" step="0.1" value="12"><output for="hour"></output><a href="{{site}}/work/ai-office/">How I built it</a></div>
+  <p class="hud" aria-hidden="true"><b></b> <span></span></p>
+</div>
+<main id="main">
+
+<section class="hero" data-room="house" aria-label="Introduction">
+  <div class="col">
+    <h1>Tan Yi Jian builds websites, and the systems that keep them running.</h1>
+    <p>Full stack developer in Malaysia. This is the 3D office where my seven AI agents work. Scroll to walk through it.</p>
+    <div class="acts"><a class="btn" href="https://wa.me/601119827665" target="_blank" rel="nofollow noopener noreferrer">WhatsApp me</a><a class="btn line" href="https://github.com/yijian0706" target="_blank" rel="nofollow noopener noreferrer">GitHub</a></div>
+  </div>
 </section>
 
-<section class="wrap work" id="work" aria-labelledby="work-title">
-  <h2 id="work-title">Selected work</h2>
+<section data-room="builder" id="work" aria-labelledby="work-title"><div class="col">
+  <div class="note"><h2 id="work-title">Full stack work</h2><p>Two apps with a real back end. Both are live, so you can sign in and try them.</p></div>
   <a class="card" href="{{site}}/work/worktrack/">
     <span class="shot"><img src="/img/worktrack-team.webp" alt="Team screen with a map of the streets around the office and a list of who is in" width="1440" height="900"><img src="/img/worktrack-today.webp" alt="" width="1440" height="900" loading="lazy"></span>
     <h3>WorkTrack</h3><p>Staff clock in with GPS and a selfie, and the app knows if they are within 200 metres of the office.</p><p class="tech">Next.js, Express, MySQL</p>
@@ -47,6 +30,10 @@
     <span class="shot"><img src="/img/lumiere-day.webp" alt="Six coloured glass bottles in sunlight" width="1440" height="900"><img src="/img/lumiere-stock.webp" alt="" width="1440" height="900" loading="lazy"></span>
     <h3>Lumière</h3><p>A skincare shop with bag, orders, rewards and a stock room, where every price is decided on the server.</p><p class="tech">React, Express, MySQL</p>
   </a>
+</div></section>
+
+<section data-room="stylist" aria-labelledby="motion-title"><div class="col">
+  <div class="note"><h2 id="motion-title">3D and motion</h2><p>Product pages where the object on screen is drawn by code, not a video.</p></div>
   <a class="card" href="{{site}}/work/veil/">
     <span class="shot"><img src="/img/veil-home.webp" alt="VEIL home page, a black headset in front of silver letters" width="1440" height="900" loading="lazy"><img src="/img/veil-parts.webp" alt="" width="1440" height="900" loading="lazy"></span>
     <h3>VEIL 01</h3><p>A product page for a headset I modelled in code. It comes apart as you scroll.</p><p class="tech">three.js, GSAP</p>
@@ -55,6 +42,10 @@
     <span class="shot"><img src="/img/pearla-home.webp" alt="Pearla home page, The calm, clever back office for beauty clinics" width="1440" height="900" loading="lazy"><img src="/img/pearla-more.webp" alt="" width="1440" height="900" loading="lazy"></span>
     <h3>Pearla</h3><p>A concept site for clinic software, with a pearl that follows your pointer.</p><p class="tech">WebGL, GSAP, Lenis</p>
   </a>
+</div></section>
+
+<section data-room="student" aria-labelledby="front-title"><div class="col">
+  <div class="note"><h2 id="front-title">Front end</h2><p>Smaller sites, one in React and one in plain HTML and CSS.</p></div>
   <a class="card" href="https://yijian0706.github.io/Interactive-Equipment-Showcase/" target="_blank" rel="nofollow noopener noreferrer">
     <span class="shot"><img src="/img/racketlab.webp" alt="A badminton racket beside the words Supreme Performance" width="1440" height="900" loading="lazy"><img src="/img/racketlab-buy.webp" alt="" width="1440" height="900" loading="lazy"></span>
     <h3>RacketLab</h3><p>Badminton rackets you turn, compare and add to a bag as you scroll.</p><p class="tech">React, Framer Motion</p>
@@ -63,27 +54,35 @@
     <span class="shot"><img src="/img/roin.webp" alt="Roin home page with Digital Agency in large letters" width="1440" height="900" loading="lazy"><img src="/img/roin-services.webp" alt="" width="1440" height="900" loading="lazy"></span>
     <h3>Roin</h3><p>A twelve page site for a digital agency, written by hand.</p><p class="tech">HTML, CSS</p>
   </a>
-</section>
+</div></section>
 
-<section class="systems" id="systems">
-  <div class="wrap">
-    <img class="side" src="/img/team/tech-work.webp" alt="" width="456" height="422" loading="lazy">
-    <h2>What runs in a day</h2>
-    <p class="lead">Tools I built and use at work. These are the real screens, with site names and keywords blurred.</p>
-    <div class="screens">
-      <figure class="wide"><a href="/img/rankwatch.webp" target="_blank" aria-label="Open the Rank Watch screen in full size"><img src="/img/rankwatch.webp" alt="Rank Watch, a dark dashboard listing keywords with the top three Google results and our own rank" width="2160" height="1350" loading="lazy"></a>
+<section data-room="tech" id="systems" aria-labelledby="systems-title"><div class="col screens">
+  <div class="note"><h2 id="systems-title">What runs in a day</h2><p>Tools I built and use at work. These are the real screens, with site names and keywords blurred.</p></div>
+      <figure><a href="/img/rankwatch.webp" target="_blank" aria-label="Open the Rank Watch screen in full size"><img src="/img/rankwatch.webp" alt="Rank Watch, a dark dashboard listing keywords with the top three Google results and our own rank" width="2160" height="1350" loading="lazy"></a>
         <figcaption><h3>Rank Watch</h3><p>Every day at 10:00 it asks Google for 31 searches in three countries, marks the sites that are ours and posts the result to Telegram.</p><p class="tech">Google Apps Script, Python</p></figcaption></figure>
       <figure><a href="/img/indexchecker.webp" target="_blank" aria-label="Open the Index Checker screen in full size"><img src="/img/indexchecker.webp" alt="Index Checker, a list of domains with a bar showing how many pages Google has indexed" width="2000" height="1250" loading="lazy"></a>
         <figcaption><h3>Index Checker</h3><p>Finds new domains, submits their sitemaps and shows how many pages Google has indexed.</p><p class="tech">Node.js, Search Console API</p></figcaption></figure>
       <figure><a href="/img/sitefactory.webp" target="_blank" aria-label="Open the Site Factory screen in full size"><img src="/img/sitefactory.webp" alt="Site Factory, two tables of domains with their live status and a map of redirects" width="2160" height="1350" loading="lazy"></a>
         <figcaption><h3>Site Factory</h3><p>Keeps every domain in one place, shows what is live and what redirects, and builds a finished site from a Google Doc.</p><p class="tech">Next.js, Cloudflare API</p></figcaption></figure>
-    </div>
-  </div>
-</section>
+</div></section>
 
-<section class="exp" id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
+<section data-room="meeting" id="office" aria-labelledby="office-title"><div class="col">
+  <div class="note"><h2 id="office-title">Seven AI agents</h2><p>Each person in this house is a Claude Code agent with one job. At three they sit down and tell each other what they did. The office runs on my own computer, and this is a replay of its day.</p>
+    <dl class="jobs">
+      <div><dt>Chief</dt><dd>Hands out the work, checks it and remembers every project.</dd></div>
+      <div><dt>Builder</dt><dd>Builds and redesigns websites.</dd></div>
+      <div><dt>Checker</dt><dd>Looks at every page in five screen sizes and reports faults.</dd></div>
+      <div><dt>Rebuilder</dt><dd>Brings old sites back from the Wayback Machine.</dd></div>
+      <div><dt>Tech</dt><dd>Handles domains, DNS, SSL and servers.</dd></div>
+      <div><dt>Student</dt><dd>Studies layouts and passes on what works.</dd></div>
+      <div><dt>Stylist</dt><dd>Studies colour, type and motion.</dd></div>
+    </dl>
+    <p><a href="{{site}}/work/ai-office/">How I built the office</a></p>
+  </div>
+</div></section>
+
+<section data-room="living" class="exp" id="experience" aria-labelledby="exp-title"><div class="col">
+  <div class="note"><h2 id="exp-title">Experience</h2>
     <article>
       <h3>Web developer, SEO agency</h3><p class="when">2026 to now</p>
       <ul>
@@ -103,7 +102,6 @@
       </dl>
     </article>
     <article>
-      <img class="side" src="/img/team/student-work.webp" alt="" width="263" height="410" loading="lazy">
       <h3>B.Sc. Information Security, TAR UMT</h3><p class="when">Graduated</p>
       <p>Tunku Abdul Rahman University of Management and Technology.</p>
     </article>
@@ -116,7 +114,7 @@
       </dl>
     </article>
   </div>
-</section>
+</div></section>
 
 </main>
 <!--footer-->

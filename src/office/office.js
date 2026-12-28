@@ -50,6 +50,7 @@ export function createOffice({ canvas, room, team, calm }) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(studio, .03).texture; pm.dispose();
   const sun = new THREE.DirectionalLight('#ffe9c8', 2.5); sun.position.set(-9, 11.5, 5.5); sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 3; sun.shadow.intensity = .8;
   Object.assign(sun.shadow.camera, { left: -17, right: 21, top: 21, bottom: -15, near: 1, far: 44 }); scene.add(sun);
+  const ground0 = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ color: '#25364a', opacity: .2 })); ground0.rotation.x = -Math.PI / 2; ground0.position.y = -.42; ground0.receiveShadow = true; scene.add(ground0);
   const set = buildRoom(); scene.add(set.group);
 
   // ---------- people
@@ -163,8 +164,14 @@ export function createOffice({ canvas, room, team, calm }) {
     p.doing = p.next && p.spot !== p.next && !p.seated ? (p.act?.talk ? (p.meet ? 'Walking over' : 'Walking over') : p.act === TABLE6 ? 'Off to the meeting' : p.busy ? 'Back to the desk' : 'Walking') : speaks ? 'Speaking' : p.act?.text || '';
   }
 
-  // ---------- camera: drag turns the office all the way round, right button or two fingers move it, wheel or pinch zooms
-  const HOME_VIEW = { yaw: room.clientWidth < 700 ? .95 : .29, pitch: .783, zoom: 1, x: 0, z: 0 }, eye = { ...HOME_VIEW }; // x, z = the spot on the floor in the middle
+  // ---------- camera: the page says where to look, a drag turns the house until the page moves on
+  // near = 0 shows the whole house, 1 frames `span` metres around x, y, z
+  const eye = { yaw: .29, pitch: .7, zoom: 1, near: 0, span: 12, x: 0, y: 0, z: 0 }; let goal = { ...eye }, loose = false, moving = false;
+  function follow(dt) {
+    if (loose) return;
+    const k = calm ? 1 : 1 - Math.exp(-dt * 6); moving = false;
+    for (const n in eye) { const d = goal[n] - eye[n]; if (Math.abs(d) > .002) moving = true; eye[n] += d * k; }
+  }
   const R = new THREE.Vector3(), U = new THREE.Vector3(), v = new THREE.Vector3(), view = { s: 0, ax: 0, ay: 0 }; let size = [0, 0], sharp = 1.35, late = 0, cx = 0, cy = 0;
   const outline = [[L, BACK, RISE], [WING, BACK, RISE], [L, HALL[1], RISE], [WING, HALL[1], RISE], [L, FRONT, 0], [WING, FRONT, 0]].map(([x, z, y]) => [x + (x < 0 ? -.3 : .3), z + (z > 0 ? .3 : z === BACK ? -.3 : 0), y]);
   const flat = (x, y, z) => { v.set(x, y, z); return [v.dot(R), v.dot(U)]; }, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -175,21 +182,14 @@ export function createOffice({ canvas, room, team, calm }) {
     cam.position.copy(look); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); R.setFromMatrixColumn(cam.matrixWorld, 0); U.setFromMatrixColumn(cam.matrixWorld, 1);
     const corners = outline.flatMap(([a, b, y]) => [flat(a, y + (a < 0 && look.x > 0 || b < BACK && look.z > 0 ? 2.5 : 1.3), b), flat(a, -.4, b)]);
     const [x0, x1, y0, y1] = [0, 1].flatMap(k => [Math.min(...corners.map(c => c[k])), Math.max(...corners.map(c => c[k]))]);
-    const aw = w - pad[0] - pad[1], ah = h - pad[2] - pad[3], goal = { s: Math.min(aw / (x1 - x0), ah / (y1 - y0)) * eye.zoom, ax: pad[0] + aw / 2, ay: pad[2] + ah / 2 }, f = view.s && !calm ? 1 - Math.exp(-dt * 9) : 1;
-    for (const k in goal) view[k] += (goal[k] - view[k]) * f;
-    const [px, py] = flat(eye.x, 0, eye.z); cx = (x0 + x1) / 2 + px; cy = (y0 + y1) / 2 + py;
+    const aw = w - pad[0] - pad[1], ah = h - pad[2] - pad[3], mix = (a, b) => a + (b - a) * eye.near, whole = Math.min(aw / (x1 - x0), ah / (y1 - y0)) * eye.zoom, close = Math.min(aw, ah * 1.3) / eye.span, to = { s: Math.exp(mix(Math.log(whole), Math.log(close))), ax: pad[0] + aw / 2, ay: pad[2] + ah / 2 }, f = view.s && !calm ? 1 - Math.exp(-dt * 9) : 1;
+    for (const k in to) view[k] += (to[k] - view[k]) * f;
+    const [px, py] = flat(eye.x, eye.y, eye.z); cx = mix((x0 + x1) / 2, px); cy = mix((y0 + y1) / 2, py);
     cam.left = -view.ax / view.s; cam.right = (w - view.ax) / view.s; cam.top = view.ay / view.s; cam.bottom = -(h - view.ay) / view.s;
     cam.position.copy(look).multiplyScalar(40).addScaledVector(R, cx).addScaledVector(U, cy); cam.updateProjectionMatrix();
     set.face(look);
   }
   const screen = (x, y, z) => { const [a, b] = flat(x, y, z); return [view.ax + (a - cx) * view.s, view.ay - (b - cy) * view.s]; };
-  const zoomBy = k => { eye.zoom = clamp(eye.zoom * k, .6, 6); };
-  function slide(dx, dy) { // the floor follows the hand
-    aim = null;
-    const a = dx / view.s, b = dy / view.s / Math.max(.3, Math.sin(eye.pitch)), s = Math.sin(eye.yaw), c = Math.cos(eye.yaw);
-    const w = (WING - L) / 2, d = (FRONT - BACK) / 2; // counted from the middle of the house
-    eye.x = clamp(eye.x - a * c - b * s, -w, w); eye.z = clamp(eye.z + a * s - b * c, -d, d);
-  }
   const hands = new Map(); let grabbed = false; // hands = every mouse or finger that is down
   const middle = () => { const p = [...hands.values()], n = p.length; return [p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n, n > 1 ? away(p[0], p[1]) : 0]; };
   room.addEventListener('pointerdown', e => { if (!hands.size) grabbed = false; hands.set(e.pointerId, [e.clientX, e.clientY, e.clientX, e.clientY]); });
@@ -199,31 +199,18 @@ export function createOffice({ canvas, room, team, calm }) {
     if (!grabbed) { grabbed = true; p[0] = e.clientX; p[1] = e.clientY; }
     if (!room.hasPointerCapture(e.pointerId)) room.setPointerCapture(e.pointerId); // also keeps the drag from ending as a click on a name
     const a = middle(); p[0] = e.clientX; p[1] = e.clientY; const b = middle(), dx = b[0] - a[0], dy = b[1] - a[1];
-    if (hands.size > 1) { slide(dx, dy); if (a[2] > 10) zoomBy(b[2] / a[2]); }
-    else if (e.buttons & 2 || e.shiftKey) slide(dx, dy);
-    else { eye.yaw -= dx / size[0] * 2 * Math.PI; eye.pitch = clamp(eye.pitch + dy / size[1] * Math.PI, .2, 1.55); }
+    loose = true; eye.yaw -= dx / size[0] * 2 * Math.PI; eye.pitch = clamp(eye.pitch + dy / size[1] * Math.PI, .3, 1.4);
   });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => hands.delete(e.pointerId));
-  room.addEventListener('contextmenu', e => e.preventDefault());
-  room.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(Math.exp(-e.deltaY * .0012)); }, { passive: false });
-  canvas.addEventListener('dblclick', () => Object.assign(eye, HOME_VIEW));
-  // walk the camera to whoever is picked, and back to the whole house afterwards
-  let aim = null;
-  if (!calm) { eye.zoom = 3; const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); aim = true; } }, { threshold: .45 }); o.observe(room); } // opens close up, then steps back
-  function follow(dt) {
-    if (!aim) return;
-    const p = people.find(p => p.picked), [x, z, zoom] = p ? [p.pos[0] - (L + WING) / 2, p.pos[1] - (BACK + FRONT) / 2, 2.4] : [0, 0, 1], k = calm ? 1 : 1 - Math.exp(-dt * (p ? 3 : 2));
-    eye.x += (x - eye.x) * k; eye.z += (z - eye.z) * k; eye.zoom += (zoom - eye.zoom) * k;
-    if (!p && Math.abs(eye.zoom - 1) < .005) aim = null;
-  }
 
   // ---------- name tags
   const seats = team.filter(a => a.room).map(a => ({ a, pos: [MEETING.x[0] + 1.6, MEETING.z[1] + .1], h: .4 }));
   function tags() {
     room.style.setProperty('--body', `${1.35 * view.s * Math.max(.5, Math.cos(eye.pitch))}px`);
-    const list = [...people.map(p => ({ a: p.a, p, xy: p.lying > .5 ? screen(p.pos[0], p.y + 1, p.pos[1] - 1.2) : screen(p.pos[0], p.y + (p.seated > .5 ? 1.42 : 1.62), p.pos[1]) })), ...seats.map(s => ({ a: s.a, xy: screen(s.pos[0], s.h, s.pos[1]) }))].sort((x, y) => y.xy[1] - x.xy[1]);
+    const inside = t => t.xy[0] > 0 && t.xy[0] < size[0] && t.xy[1] > 0 && t.xy[1] < size[1] + 60, list = [...people.map(p => ({ a: p.a, p, xy: p.lying > .5 ? screen(p.pos[0], p.y + 1, p.pos[1] - 1.2) : screen(p.pos[0], p.y + (p.seated > .5 ? 1.42 : 1.62), p.pos[1]) })), ...seats.map(s => ({ a: s.a, xy: screen(s.pos[0], s.h, s.pos[1]) }))].sort((x, y) => y.xy[1] - x.xy[1]);
     const done = [];
     for (const t of list) {
+      const on = inside(t); t.a.button.style.visibility = on ? '' : 'hidden'; if (!on) continue;
       const tag = t.a.button.firstChild, w = tag.offsetWidth + 4, h = tag.offsetHeight + 3; let y = t.xy[1];
       for (let k = 0; k < 6; k++) { const hit = done.find(o => Math.abs(o.x - t.xy[0]) < (o.w + w) / 2 && y > o.y - o.h && y - h < o.y); if (!hit) break; y = hit.y - hit.h; }
       done.push({ x: t.xy[0], y, w, h });
@@ -251,7 +238,7 @@ export function createOffice({ canvas, room, team, calm }) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(room);
   function loop(now) { // 30 pictures a second, 60 while you drag, fewer while you work in another window, none when the tab is hidden
     requestAnimationFrame(loop);
-    if (!seen || now - before < (hands.size ? 15 : calm ? 500 : document.hasFocus() ? 31 : 48)) return;
+    if (!seen || now - before < (hands.size || moving ? 12 : calm ? 500 : document.hasFocus() ? 31 : 48)) return;
     const dt = Math.min(.1, (now - before) / 1000); before = now;
     if (sharp > 1 && document.hasFocus() && (late = Math.max(0, late + (dt > .06 ? 1 : -.5))) > 40) { sharp = 1; size = [0, 0]; } // a slow computer draws fewer dots instead of stuttering
     for (let i = 0; i < pace; i++) step(dt);
@@ -261,7 +248,7 @@ export function createOffice({ canvas, room, team, calm }) {
   return {
     // states: { id: { busy, waiting, picked } }
     set(states) {
-      for (const p of people) { const s = states[p.a.id]; if (s.picked !== p.picked) aim = true; if (s.picked && !p.picked) p.hello = 2.2; Object.assign(p, s); }
+      for (const p of people) { const s = states[p.a.id]; if (s.picked && !p.picked) p.hello = 2.2; Object.assign(p, s); }
       if (!started) { started = true; for (const p of people) { think(p); } for (const p of people) place(p); requestAnimationFrame(loop); }
     },
     doing: id => people.find(p => p.a.id === id)?.doing || '',
@@ -269,7 +256,8 @@ export function createOffice({ canvas, room, team, calm }) {
     peek: () => ({ eye: { ...eye }, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, people: people.map(p => ({ id: p.a.id, pos: p.pos, seated: p.seated, speed: p.speed, doing: p.doing, key: p.key })) }),
     hour, time: (h, keep) => { fixed = h; litAt = -9; if (!keep) for (const p of people) if (!p.busy) p.left = 0; }, // keep: nobody drops what they are doing
     pace: n => { pace = n; },
-    view: v => Object.assign(eye, v),
+    look(to) { if (Object.keys(to).some(k => Math.abs(to[k] - goal[k]) > 1e-4)) loose = false; Object.assign(goal, to); moving = true; },
+    arrive() { Object.assign(eye, goal); view.s = 0; },
     skip(seconds) { for (let i = 0; i < seconds * 30; i++) step(1 / 30); },
   };
 }
