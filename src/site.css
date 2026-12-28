@@ -82,8 +82,8 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .col > *, .home .end .wrap > * { pointer-events: auto }
 .home section { padding-block: 45svh 40svh; scroll-margin-top: -32svh }
 .home .hero { min-height: 100svh; padding-block: 5rem 3rem; display: grid; align-items: center }
-.hero h1 { font-size: 3.75rem }
-.home .hero p { font-size: 1.25rem; line-height: 1.45; max-width: 30rem; margin-top: -.25rem }
+.hero h1 { font-size: 2.875rem; max-width: 27rem }
+.home .hero p { font-size: 1.0625rem; line-height: 1.5; max-width: 25rem; margin-top: -.25rem }
 .home .hero .acts { margin-top: .5rem }
 .note, .card, .screens figure { background: #fff; border-radius: 1.25rem }
 .note { padding: 2rem }
@@ -168,7 +168,7 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
 @media (max-width: 1000px) {
   .room { --col: 24rem }
   .col { width: 26rem }
-  .hero h1 { font-size: 2.75rem }
+  .hero h1 { font-size: 2.375rem }
   .home .hero p { max-width: 21rem }
   .jobs div, .exp dl div { grid-template-columns: 1fr }
   dd + dd { grid-column: auto }
