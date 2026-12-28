@@ -30,3 +30,16 @@ if (hero) new IntersectionObserver(([e]) => document.body.classList.toggle('past
 
 // Without WebGL the big words stay as plain text.
 for (const box of $$('.glass')) near(box, () => import('./glass.js').then(m => m.glass(box, calm)).catch(console.error));
+
+const house = $('.house');
+if (house) {
+  let office = null, wish = null;
+  near(house, () => import('./office/index.js').then(m => { office = m.openOffice(house, calm); if (wish) office.pick(wish); globalThis.office = office.office; }).catch(console.error));
+  const toys = [...$$('.toy')];
+  for (const t of toys) t.addEventListener('click', () => { wish = t.dataset.who; office?.pick(wish); });
+  // Now and then somebody in the row looks up and waves.
+  if (!calm) setInterval(() => {
+    if (document.hidden || document.body.classList.contains('past')) return;
+    const t = toys[Math.random() * toys.length | 0].classList; t.add('hi'); setTimeout(() => t.remove('hi'), 1800);
+  }, 3200);
+}

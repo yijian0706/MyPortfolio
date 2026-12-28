@@ -59,6 +59,61 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .home .hero { padding-block: 11rem 5.5rem }
 .hero h1 { font-size: 4rem; max-width: 17em }
 .home .hero p { font-size: 1.3125rem; line-height: 1.45; color: var(--dim); max-width: 40rem; margin-block: 1.5rem 2rem }
+
+/* the team stands on the roof line of the office */
+.home .hero { padding-bottom: 0 }
+.team { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 3.5rem; height: 13.5rem }
+.toy { position: relative; height: 100%; flex: 0 1 auto; display: flex; align-items: flex-end; transform-origin: 50% 100% }
+.toy img { height: calc(var(--h, 1) * 13.5rem); width: auto; max-width: none }
+.toy img + img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; --h: .99; opacity: 0 }
+.toy.rebuilder { --h: .87 } .toy.student { --h: .74 } .toy.tech { --h: .76 } .toy.checker { --h: .95 }
+.toy.hi img, .toy:focus-visible img { opacity: 0 }
+.toy.hi img + img, .toy:focus-visible img + img { opacity: 1 }
+@media (hover: hover) { .toy:hover img { opacity: 0 } .toy:hover img + img { opacity: 1 } }
+@media (prefers-reduced-motion: no-preference) {
+  .toy { animation: arrive .6s cubic-bezier(.2, .9, .3, 1) backwards }
+  .toy:nth-child(2) { animation-delay: .06s } .toy:nth-child(3) { animation-delay: .12s } .toy:nth-child(4) { animation-delay: .18s } .toy:nth-child(5) { animation-delay: .24s } .toy:nth-child(6) { animation-delay: .3s } .toy:nth-child(7) { animation-delay: .36s }
+  .toy.hi img + img, .toy:hover img + img { animation: hop .45s cubic-bezier(.3, 0, .3, 1) }
+}
+@keyframes arrive { from { transform: translateY(2.5rem) scaleY(.9); opacity: 0 } }
+@keyframes hop { 0% { transform: scaleY(.95) } 45% { transform: translateY(-.75rem) scaleY(1.02) } 100% { transform: none } }
+
+/* the office */
+.house { --near: #5fa6b4; --far: #2a5f6d; position: relative; padding-block: 4.5rem 2.25rem; margin-bottom: 7rem; color: #fff; background: linear-gradient(var(--far) 8rem, var(--near) 60%, var(--far)); overflow: clip }
+.house > .wrap > p { font-size: 1.1875rem; max-width: 56rem; margin-top: .75rem }
+.room { position: relative; isolation: isolate; overflow: clip; mask: linear-gradient(#0000, #000 2.5rem calc(100% - 2rem), #0000); height: min(46rem, 72svh); padding: 3.5rem var(--edge) 1rem; touch-action: pan-y; user-select: none; cursor: grab }
+.room:active { cursor: grabbing }
+.room canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100% }
+.poster { object-fit: contain }
+.ready .poster { visibility: hidden }
+.who { position: absolute; left: 0; top: 0; width: calc(var(--body) * .64); height: var(--body); margin-left: calc(var(--body) * -.32); padding: 0; touch-action: pan-y }
+.tag { position: absolute; bottom: calc(100% + .25rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: 14rem; padding: .1875rem .75rem; border-radius: .75rem; background: #fff; color: var(--ink); font-size: .875rem; line-height: 1.35; text-align: center }
+.tag b { display: block; font-weight: 600 }
+.tag small { display: block; font-size: .8125rem; color: var(--dim) }
+.tag small:empty { display: none }
+.who:hover .tag, .who[aria-pressed=true] .tag { background: #ffe9a8 }
+.who:focus-visible { outline: 0 }
+.who:focus-visible .tag { outline: .1875rem solid #fff; outline-offset: .125rem }
+.badge { position: absolute; z-index: 2; left: max(var(--edge), 50% - 37.5rem); bottom: 6.5rem; width: 27rem; min-height: 13rem; padding: 1.5rem 3.5rem 1.5rem 9.5rem; border-radius: 1.25rem; background: #fff; color: var(--ink) }
+.badge[hidden] { display: none }
+.badge img { position: absolute; left: 1rem; bottom: 0; width: 7.5rem; height: 15.5rem; object-fit: contain; object-position: 50% 100% }
+.badge h3 { font-size: 1.5rem }
+.badge .job { margin-top: .375rem }
+.badge .doing { margin-top: .75rem; color: var(--dim); font-size: .9375rem }
+.badge button { position: absolute; top: .5rem; right: .5rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50% }
+.badge button:hover { background: var(--paper) }
+.day { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem }
+.day input { flex: 1; min-width: 0; height: 2.75rem; accent-color: #fff }
+.day output { font-variant-numeric: tabular-nums; min-width: 3em }
+
+/* one of the team keeps you company further down */
+.systems .wrap, .end .wrap, .exp article { position: relative }
+.side { position: absolute; right: 0; pointer-events: none }
+.systems .side { width: 15rem; top: -3.5rem }
+.exp .side { width: 9rem; top: -3.5rem }
+.end .side { width: 9.75rem; bottom: -3.5rem; right: 4rem }
+.lookout { position: absolute; z-index: 1; bottom: 0; left: 50%; translate: -50% 0; width: auto; height: 17rem; pointer-events: none }
+
 .work { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2rem }
 .card { text-decoration: none }
 .shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: clip; border-radius: .75rem }
@@ -141,6 +196,8 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
 .office { --bg: #12323c; --fg: #fff; --dim: #c3d6db }
 
 @media (max-width: 1000px) {
+  .systems .side { width: 10rem; top: -1rem }
+  .lead { max-width: calc(100% - 12rem) }
   .chart { --side: 0rem }
   .chart article { grid-template-columns: 1fr; row-gap: .75rem }
   .chart article > div:first-child { background: var(--bg); position: relative; z-index: 1 }
@@ -166,7 +223,26 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
   .foot p { font-size: 1.1875rem }
   .say { padding-top: 5.5rem }
   .say > p { font-size: 1.125rem }
-  .home .hero { padding-block: 7.5rem 3.5rem }
+  .home .hero { padding-block: 7.5rem 0 }
+  .team { height: 9rem; margin-top: 2.5rem }
+  .toy img { height: calc(var(--h, 1) * 9rem) }
+  .toy.tech, .toy.rebuilder, .toy.stylist { display: none }
+  .house { padding-top: 3rem; margin-bottom: 4rem }
+  .house > .wrap > p { font-size: 1.0625rem }
+  .room { height: 27rem; padding: 3rem .5rem 1rem }
+  .tag { font-size: .75rem; padding: .125rem .5rem }
+  .tag small { display: none }
+  .picked .room { padding-bottom: 13rem }
+  .badge { left: 1rem; width: auto; right: 1rem; bottom: 8.5rem; min-height: 11rem; padding: 1.125rem 3rem 1.125rem 7.5rem }
+  .badge img { left: .75rem; width: 6rem; height: 12.5rem }
+  .day { flex-wrap: wrap; gap: 0 1rem }
+  .day a { width: 100%; padding-block: .75rem }
+  .systems .side { position: static; width: 10rem; margin-bottom: 1rem }
+  .lead { max-width: none }
+  .exp .side { width: 6rem; top: -1rem }
+  .exp .side ~ * { margin-right: 7.5rem }
+  .end .side { position: static; width: 6.5rem; margin-bottom: 1.5rem }
+  .lookout { height: 12rem; bottom: 13rem }
   .hero h1 { font-size: 2.5rem }
   .home .hero p { font-size: 1.1875rem }
   .work { grid-template-columns: 1fr; gap: 3rem }
