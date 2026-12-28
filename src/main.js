@@ -5,7 +5,6 @@ for (const e of $$('[data-year]')) e.textContent = new Date().getFullYear();
 function tick() {
   const h = (Date.now() / 36e5 + 8) % 24; // Malaysia is UTC+8 all year
   for (const e of $$('[data-clock]')) e.textContent = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h * 60 % 60)).padStart(2, '0')}`;
-  $('.chart')?.style.setProperty('--now', h);
 }
 tick(); setInterval(tick, 10e3);
 

@@ -69,16 +69,14 @@
   <div class="wrap">
     <img class="side" src="/img/team/tech-work.webp" alt="" width="456" height="422" loading="lazy">
     <h2>What runs in a day</h2>
-    <p class="lead">Tools I built to look after more than a hundred domains, on Malaysia time.</p>
-    <div class="chart">
-      <div class="hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-      <article><div><h3>Site monitor</h3><p>Opens 120 home pages and messages me on Telegram when one goes down. Cloudflare Worker.</p></div><div class="lane"><i class="ticks"></i><em>Every 10 minutes</em></div></article>
-      <article><div><h3>Index Checker</h3><p>Spots new domains, submits their sitemaps and tracks what Google has indexed. Node.js, Search Console API.</p></div><div class="lane"><i class="dot" style="--at:9"></i><em style="--at:9">09:00</em></div></article>
-      <article><div><h3>Rank Watch</h3><p>Checks 31 search terms across three countries and posts the result to Telegram. Google Apps Script.</p></div><div class="lane"><i class="dot" style="--at:10"></i><em style="--at:10">10:00</em></div></article>
-      <article><div><h3>AI office</h3><p>Seven agents pick up work by day, meet at three and stop for the night. Node.js, three.js, Claude Code. <a href="{{site}}/work/ai-office/">How it works</a></p></div><div class="lane"><i class="bar" style="--at:10;--to:22"></i><i class="dot" style="--at:15"></i><em style="--at:15">15:00 meeting</em></div></article>
-      <article><div><h3>Receipt bot</h3><p>Reads receipts sent to a Telegram group, converts them to US dollars and files them in Google Sheets. Apps Script.</p></div><div class="lane"><i class="any"></i><em>When a receipt arrives</em></div></article>
-      <article><div><h3>Site factory</h3><p>Turns a Google Doc into a finished site with head, schema, images and a last layout check. Next.js.</p></div><div class="lane"><i class="any"></i><em>When I press start</em></div></article>
-      <div class="now" aria-hidden="true"><b data-clock></b></div>
+    <p class="lead">Tools I built and use at work. These are the real screens, with site names and keywords blurred.</p>
+    <div class="screens">
+      <figure class="wide"><a href="/img/rankwatch.webp" target="_blank" aria-label="Open the Rank Watch screen in full size"><img src="/img/rankwatch.webp" alt="Rank Watch, a dark dashboard listing keywords with the top three Google results and our own rank" width="2160" height="1350" loading="lazy"></a>
+        <figcaption><h3>Rank Watch</h3><p>Every day at 10:00 it asks Google for 31 searches in three countries, marks the sites that are ours and posts the result to Telegram.</p><p class="tech">Google Apps Script, Python</p></figcaption></figure>
+      <figure><a href="/img/indexchecker.webp" target="_blank" aria-label="Open the Index Checker screen in full size"><img src="/img/indexchecker.webp" alt="Index Checker, a list of domains with a bar showing how many pages Google has indexed" width="2000" height="1250" loading="lazy"></a>
+        <figcaption><h3>Index Checker</h3><p>Finds new domains, submits their sitemaps and shows how many pages Google has indexed.</p><p class="tech">Node.js, Search Console API</p></figcaption></figure>
+      <figure><a href="/img/sitefactory.webp" target="_blank" aria-label="Open the Site Factory screen in full size"><img src="/img/sitefactory.webp" alt="Site Factory, two tables of domains with their live status and a map of redirects" width="2160" height="1350" loading="lazy"></a>
+        <figcaption><h3>Site Factory</h3><p>Keeps every domain in one place, shows what is live and what redirects, and builds a finished site from a Google Doc.</p><p class="tech">Next.js, Cloudflare API</p></figcaption></figure>
     </div>
   </div>
 </section>
