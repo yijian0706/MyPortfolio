@@ -56,15 +56,42 @@
   </a>
 </div></section>
 
-<section data-room="tech" id="systems" aria-labelledby="systems-title"><div class="col screens">
-  <div class="note"><h2 id="systems-title">What runs in a day</h2><p>Tools I built and use at work. These are the real screens, with site names and keywords blurred.</p></div>
-      <figure><a href="/img/rankwatch.webp" target="_blank" aria-label="Open the Rank Watch screen in full size"><img src="/img/rankwatch.webp" alt="Rank Watch, a dark dashboard listing keywords with the top three Google results and our own rank" width="2160" height="1350" loading="lazy"></a>
-        <figcaption><h3>Rank Watch</h3><p>Every day at 10:00 it asks Google for 31 searches in three countries, marks the sites that are ours and posts the result to Telegram.</p><p class="tech">Google Apps Script, Python</p></figcaption></figure>
-      <figure><a href="/img/indexchecker.webp" target="_blank" aria-label="Open the Index Checker screen in full size"><img src="/img/indexchecker.webp" alt="Index Checker, a list of domains with a bar showing how many pages Google has indexed" width="2000" height="1250" loading="lazy"></a>
-        <figcaption><h3>Index Checker</h3><p>Finds new domains, submits their sitemaps and shows how many pages Google has indexed.</p><p class="tech">Node.js, Search Console API</p></figcaption></figure>
-      <figure><a href="/img/sitefactory.webp" target="_blank" aria-label="Open the Site Factory screen in full size"><img src="/img/sitefactory.webp" alt="Site Factory, two tables of domains with their live status and a map of redirects" width="2160" height="1350" loading="lazy"></a>
-        <figcaption><h3>Site Factory</h3><p>Keeps every domain in one place, shows what is live and what redirects, and builds a finished site from a Google Doc.</p><p class="tech">Next.js, Cloudflare API</p></figcaption></figure>
-</div></section>
+<section data-room="tech" id="systems" aria-labelledby="systems-title"><div class="col tools"><div class="note">
+  <h2 id="systems-title">Three tools I built for work</h2><p>The agency looks after hundreds of domains, too many to check by hand. These tools do it. Press a step to see it on the real screen. Site names and keywords are blurred.</p>
+  <article class="tool">
+    <h3>Rank Watch</h3><p class="ask">Who is at the top of Google this morning, us or someone else?</p>
+    <a class="view" href="/img/rankwatch.webp" target="_blank" aria-label="Open the whole Rank Watch screen"><img src="/img/rankwatch.webp" alt="Rank Watch, a dark dashboard listing keywords with the top three Google results and our own rank" width="2160" height="1350" loading="lazy"><span class="chat" aria-hidden="true"><b><i style="width:5.5em"></i> [MY/en-US]</b><span>Android</span><b>1. <i style="width:9em"></i> ✅</b><span>2. <i style="width:5em"></i></span><span>3. <i style="width:5.5em"></i></span></span></a>
+    <ol>
+      <li><button type="button" data-x="0.794" data-y="0.215" data-z="3.6"><b>It starts at 10:00.</b> Nobody has to press anything.</button></li>
+      <li><button type="button" data-x="0.795" data-y="0.62" data-z="3.6"><b>It searches Google 31 times,</b> as a phone in Malaysia, Singapore or Indonesia.</button></li>
+      <li><button type="button" data-x="0.33" data-y="0.59" data-z="2.5"><b>It reads the top three</b> and compares them with our 358 sites. Ours turns green.</button></li>
+      <li><button type="button" data-x="0.33" data-y="0.59" data-z="2.5"><b>The list lands in Telegram.</b> If we are not first and our place has changed, a warning comes too.</button></li>
+    </ol>
+    <p class="tech">Google Apps Script, Python</p>
+  </article>
+  <article class="tool">
+    <h3>Index Checker</h3><p class="ask">Has Google found our new pages yet?</p>
+    <a class="view" href="/img/indexchecker.webp" target="_blank" aria-label="Open the whole Index Checker screen"><img src="/img/indexchecker.webp" alt="Index Checker, a list of domains with a bar showing how many pages Google has indexed" width="2000" height="1250" loading="lazy"></a>
+    <ol>
+      <li><button type="button" data-x="0.17" data-y="0.19" data-z="2.9"><b>It spots new domains.</b> Once a day it reads our list in Search Console and follows whatever was not there before.</button></li>
+      <li><button type="button" data-x="0.84" data-y="0.5" data-z="2.9"><b>It hands Google the sitemap</b> of every domain that has none submitted.</button></li>
+      <li><button type="button" data-x="0.62" data-y="0.53" data-z="2.8"><b>It asks about each page.</b> Green is in Google, brown is still missing.</button></li>
+      <li><button type="button" data-x="0.24" data-y="0.74" data-z="2.4"><b>It requests the missing ones.</b> Google sets a daily limit, so the rest wait for tomorrow.</button></li>
+    </ol>
+    <p class="tech">Node.js, Search Console API</p>
+  </article>
+  <article class="tool">
+    <h3>Site Factory</h3><p class="ask">Which domains do we own, and what is on them?</p>
+    <a class="view" href="/img/sitefactory.webp" target="_blank" aria-label="Open the whole Site Factory screen"><img src="/img/sitefactory.webp" alt="Site Factory, two tables of domains with their live status and a map of redirects" width="2160" height="1350" loading="lazy"></a>
+    <ol>
+      <li><button type="button" data-x="0.67" data-y="0.3" data-z="3"><b>It collects every domain</b> from the registrars and checks which ones are live.</button></li>
+      <li><button type="button" data-x="0.17" data-y="0.42" data-z="3"><b>I pick one and give it keywords.</b> This one has four.</button></li>
+      <li><button type="button" data-x="0.29" data-y="0.45" data-z="3.3"><b>GPT writes the pages, Claude checks them,</b> up to three rounds. If something is still wrong, it waits for me under Needs review.</button></li>
+      <li><button type="button" data-x="0.81" data-y="0.9" data-z="3"><b>It keeps the redirects in order.</b> Here 18 old addresses lead to 4 sites.</button></li>
+    </ol>
+    <p class="tech">Next.js, Cloudflare API, Claude, GPT</p>
+  </article>
+</div></div></section>
 
 <section data-room="meeting" id="office" aria-labelledby="office-title"><div class="col">
   <div class="note"><h2 id="office-title">Seven AI agents</h2><p>Each person in this house is a Claude Code agent with one job. At three they sit down and tell each other what they did. The office runs on my own computer, and this is a replay of its day.</p>

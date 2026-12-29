@@ -24,6 +24,25 @@ for (const v of $$('video')) if (calm) v.controls = true; else film.observe(v);
 // Runs once, shortly before the element comes into view.
 function near(el, run) { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); run(); } }, { rootMargin: '100% 0px' }); o.observe(el); }
 
+// Each tool walks through its own steps on the real screen while it is in view. Pressing a step stops the walk.
+for (const tool of $$('.tool')) {
+  const steps = [...tool.querySelectorAll('button')], view = tool.querySelector('.view'), img = view.querySelector('img'), chat = view.querySelector('.chat');
+  let at = 0, timer;
+  const show = i => {
+    at = i; const { x, y, z } = steps[i].dataset, from = v => Math.max(1 - z, Math.min(0, .5 - v * z)) * 100;
+    img.style.transform = `translate(${from(x)}%, ${from(y)}%) scale(${z})`;
+    view.classList.toggle('sent', !!chat && i === steps.length - 1);
+    steps.forEach((s, n) => s.setAttribute('aria-pressed', n === i));
+  };
+  const stop = () => { clearInterval(timer); tool.classList.remove('plays'); };
+  const watch = new IntersectionObserver(([e]) => {
+    stop(); if (!e.isIntersecting) return;
+    tool.classList.add('plays'); timer = setInterval(() => show((at + 1) % steps.length), 4500);
+  }, { threshold: .6 });
+  steps.forEach((s, i) => s.onclick = () => { watch.disconnect(); stop(); show(i); });
+  show(0); if (!calm) watch.observe(view);
+}
+
 const hero = $('.hero');
 if (hero) new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting)).observe(hero);
 
