@@ -178,10 +178,50 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
 .worktrack { --bg: #c3d0d5; --fg: #0d1519; --dim: #3f5057 }
 .lumiere { --bg: #f1ecec; --fg: #17131f; --dim: #5b5462 }
 .lumiere .duo img { border-radius: .75rem; box-shadow: 0 1.5rem 4rem #17131f24 }
-.office { --bg: #12323c; --fg: #fff; --dim: #c3d6db }
+
+/* AI office page */
+.office { --bg: #fff; --fg: #0c0d0f; --dim: #53575e; background: var(--bg) }
+.visit { --near: #f4f6f7; --far: #cdd8df; position: relative; height: 100svh; min-height: 40rem; color: var(--ink); background: radial-gradient(75rem 48rem at 66% 48%, var(--near), var(--far)); transition: color .4s }
+.visit.dark { color: #fff; --fg: #fff; --bg: #0c0d0f }
+.visit .room { --col: 24rem; padding: 5rem 5rem 9.5rem calc(max(var(--edge), 50vw - 37.5rem) + var(--col)) }
+.visit .room img[hidden] { display: none }
+.visit .room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.tell { position: absolute; left: max(var(--edge), 50% - 37.5rem); top: 50%; translate: 0 -62%; width: 24rem }
+.close .tell::before { content: ''; position: absolute; z-index: -1; inset: -1.5rem; background: #fff; border-radius: 1.25rem }
+.close .day { visibility: hidden }
+.flat .day, .flat .go { display: none }
+.tell h1 { font-size: 2.875rem }
+.story { font-size: 1.125rem; line-height: 1.5; margin-block: 1rem 1.5rem; min-height: 6.75rem }
+.day { position: absolute; bottom: 1.75rem; left: max(var(--edge), 50% - 37.5rem); right: max(var(--edge), 50% - 37.5rem) }
+.day label { font-weight: 550 }
+.day output { font-weight: 400; font-variant-numeric: tabular-nums; margin-left: .5rem }
+.day input { appearance: none; display: block; width: 100%; height: 2.25rem; margin: 0; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; color: inherit; cursor: grab }
+.day input::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: .4375rem solid #c8401f; background: #fff }
+.day input::-moz-range-thumb { width: .875rem; height: .875rem; border-radius: 50%; border: .4375rem solid #c8401f; background: #fff }
+.marks { position: relative; height: 2rem }
+.marks button { position: absolute; left: calc((var(--h) - 6) / 17.95 * (100% - 1.75rem) + .875rem); translate: -50% 0; padding: .25rem .5rem; color: inherit }
+.marks button[aria-pressed=true] { font-weight: 650 }
+.walkway { padding-block: 7rem }
+.walkway h2, .real h2 { font-size: 3rem }
+.walkway > p, .real .wrap > p { font-size: 1.1875rem; max-width: 44rem; margin-top: 1rem }
+.walkway canvas { display: block; width: 100%; aspect-ratio: 30 / 19; margin-top: 2.5rem; cursor: pointer }
+.to { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.25rem }
+.to button { padding: .625rem 0; font-weight: 550; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px }
+.to button:hover { color: #c8401f }
+.real { background: #235260; color: #fff; padding-block: 7rem 6rem }
+.real > img { display: block; width: min(87.5rem, 100%); margin: 2rem auto 0; mask: linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000), linear-gradient(#0000, #000 1.5%, #000 94%, #0000); mask-composite: intersect }
+.real dl { margin-top: 3rem }
+.real dl div { padding-block: .875rem; border-top: 1px solid #ffffff3d }
+.office .back { margin-block: 4rem }
 
 @media (min-width: 1001px) { .tools { width: 39rem } }
 @media (max-width: 1000px) {
+  .visit { height: auto; min-height: 0; padding-bottom: 2rem }
+  .visit .room { position: relative; height: 46svh; padding: 5rem 1rem 0 }
+  .tell { position: static; translate: none; width: auto; margin: 1rem var(--edge) 2rem }
+  .close .tell::before { content: none }
+  .story { min-height: 4.5rem; max-width: 34rem }
+  .day { position: static; margin-inline: var(--edge) }
   .room { --col: 24rem }
   .col { width: 26rem }
   .hero h1 { font-size: 2.375rem }
@@ -196,6 +236,10 @@ figcaption { margin-top: 1rem; font-size: .9375rem; color: var(--dim); grid-colu
   .end { padding-bottom: 5.5rem }
 }
 @media (max-width: 760px) {
+  .marks { display: flex; justify-content: space-between; margin-inline: -.5rem }
+  .marks button { position: static; translate: none; font-size: .9375rem }
+  .real > img { height: 26rem; object-fit: cover; object-position: 0 0 }
+  .walkway, .real { padding-block: 5rem }
   h1, h2 { font-size: 2.375rem }
   .top { height: 3.75rem }
   .menu { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.625rem }

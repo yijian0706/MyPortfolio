@@ -51,3 +51,7 @@ for (const box of $$('.glass')) near(box, () => import('./glass.js').then(m => m
 
 // The home page is one day in the office. Without WebGL the sections stand on a plain background.
 if ($('.stage')) import('./office/index.js').then(m => m.openOffice($('.stage'), calm)).catch(console.error);
+
+// The AI office page. Without WebGL a picture of the house takes its place.
+if ($('.visit')) import('./office/visit.js').then(m => m.openVisit($('.visit'), calm)).catch(e => { console.error(e); $('.visit').classList.add('flat', 'close'); $('.visit img').hidden = false; });
+if ($('.walkway')) near($('.walkway'), () => import('./office/map.js').then(m => m.openMap($('.walkway'), calm)));

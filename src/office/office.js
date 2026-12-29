@@ -76,7 +76,7 @@ export function createOffice({ canvas, room, team, calm }) {
     if (p.key !== key || !p.spot) { p.key = key; p.next = at(p, key); p.way = null; }
     p.act = act; p.left = time * 1.3; p.clock = rnd(0, 6);
   }
-  const TYPE = { text: 'Working', pose: 'type' }, ASK = { text: '', pose: 'ask' };
+  const TYPE = { text: 'Working', pose: 'type' }, ASK = { text: 'Waiting for you', pose: 'ask' };
   const TABLE6 = { text: '', pose: 'attend' };
   const MEET = { talk: true, meet: true, text: '' };
   // The two learners talk their finds over at the bar table; whoever is chatting there makes room.

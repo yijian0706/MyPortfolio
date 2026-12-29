@@ -4,7 +4,7 @@ import { asleep, wishes } from './day.js';
 import { createOffice } from './office.js';
 import { LIVING, MEETING, RISE, ROOMS } from './plan.js';
 
-const TEAM = [ // the order gives everyone their room
+export const TEAM = [ // the order gives everyone their room
   { id: 'site-builder', name: 'Builder', job: 'I build and redesign the websites.' },
   { id: 'site-qa', name: 'Checker', job: 'I look at every page in five screen sizes.' },
   { id: 'site-rebuilder', name: 'Rebuilder', job: 'I bring old sites back from the archive.' },
@@ -15,9 +15,11 @@ const TEAM = [ // the order gives everyone their room
 ];
 const middle = ({ x, z }, y = 0) => ({ x: (x[0] + x[1]) / 2, y: y + .5, z: (z[0] + z[1]) / 2 });
 // What the camera frames in each data-room, and what time it is there. See look() in office.js.
-const SHOTS = {
+export const SHOTS = {
   house: { hour: 9, name: 'Good morning', x: 5.2, y: 3.4, z: -1, span: 25, yaw: .42, pitch: .66 },
   builder: { hour: 10.2, name: "Builder's room", ...middle(ROOMS[0], RISE), span: 8.6, yaw: .5, pitch: .72 },
+  checker: { near: 1, ...middle(ROOMS[1], RISE), span: 8.6, yaw: .5, pitch: .72 },
+  chief: { near: 1, ...middle(ROOMS[6]), span: 8, yaw: -.42, pitch: .74 },
   stylist: { hour: 11.5, name: "Stylist's room", ...middle(ROOMS[5]), span: 8, yaw: -.42, pitch: .74 },
   student: { hour: 13, name: "Student's room", ...middle(ROOMS[4]), span: 8, yaw: .5, pitch: .74 },
   tech: { hour: 14.3, name: "Tech's room", ...middle(ROOMS[3], RISE), span: 8.6, yaw: -.42, pitch: .72 },
@@ -28,22 +30,32 @@ const SHOTS = {
 const el = (tag, cls, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 const mix = (a, b, u) => a + (b - a) * u;
 
-export function openOffice(stage, calm) {
-  const $ = s => stage.querySelector(s), [time, place] = $('.hud').children;
-  let picked = null, phase = '', rush = 0, shown = '';
+// What the team is up to at this hour.
+export function plan(h) {
+  const meeting = h > 14.75 && h < 17, busy = h > 8 && h < 17 && !meeting;
+  return { meeting, busy, now: meeting ? 'meeting' : busy ? 'work' : asleep(h) ? 'night' : 'evening' };
+}
+// A button with a name over everybody's head. Pressing one makes them stop and say what their job is.
+export function nameTags(box, changed) {
+  const tags = { picked: null, write(office) { for (const a of TEAM) { const t = a === tags.picked ? a.job : office.doing(a.id); if (a.line.textContent !== t) a.line.textContent = t; } } };
   for (const a of TEAM) {
     const tag = el('span', 'tag'); a.line = el('small', '');
     a.button = el('button', 'who'); a.button.type = 'button'; a.button.setAttribute('aria-pressed', false);
     tag.append(el('b', '', a.name), a.line); a.button.append(tag);
-    a.button.onclick = () => { picked = picked === a ? null : a; for (const b of TEAM) b.button.setAttribute('aria-pressed', b === picked); states(); };
-    $('.people').append(a.button);
+    a.button.onclick = () => { tags.picked = tags.picked === a ? null : a; for (const b of TEAM) b.button.setAttribute('aria-pressed', b === tags.picked); changed(); };
+    box.append(a.button);
   }
+  return tags;
+}
+
+export function openOffice(stage, calm) {
+  const $ = s => stage.querySelector(s), [time, place] = $('.hud').children, tags = nameTags($('.people'), () => states());
+  let phase = '', rush = 0, shown = '';
   const office = createOffice({ canvas: $('canvas'), room: $('.room'), team: TEAM, calm });
   function states() {
-    const h = office.hour(), meeting = h > 14.75 && h < 17, busy = h > 8 && h < 17 && !meeting;
-    const now = meeting ? 'meeting' : busy ? 'work' : asleep(h) ? 'night' : 'evening';
+    const { meeting, busy, now } = plan(office.hour());
     if (now !== phase) { if (phase) rush = 7; phase = now; } // fast forward while everyone walks to the next place
-    office.set(Object.fromEntries(TEAM.map(a => [a.id, { busy, meeting, speaks: meeting, picked: a === picked }])));
+    office.set(Object.fromEntries(TEAM.map(a => [a.id, { busy, meeting, speaks: meeting, picked: a === tags.picked }])));
   }
 
   const stops = [...document.querySelectorAll('[data-room]')].map(e => ({ e, shot: { near: 1, span: 12, x: 0, y: 0, z: 0, ...SHOTS[e.dataset.room] } }));
@@ -73,7 +85,7 @@ export function openOffice(stage, calm) {
     rush = Math.max(0, rush - dt); office.pace(rush && !calm ? 5 : 1);
     const h = office.hour(), now = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h * 60 % 60)).padStart(2, '0')}`;
     if (shown !== now) time.textContent = shown = now;
-    for (const a of TEAM) { const t = a === picked ? a.job : office.doing(a.id); if (a.line.textContent !== t) a.line.textContent = t; }
+    tags.write(office);
     stage.classList.add('ready');
   });
   return { office };
