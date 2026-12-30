@@ -2,6 +2,7 @@
 // Scrolling moves the camera from room to room and the clock from morning to night.
 import { asleep, wishes } from './day.js';
 import { createOffice } from './office.js';
+import { rise } from './shapes.js';
 import { LIVING, MEETING, RISE, ROOMS } from './plan.js';
 
 export const TEAM = [ // the order gives everyone their room
@@ -83,7 +84,8 @@ export async function openOffice(stage, calm) {
   office.time(9, true); walk(); office.arrive();
   office.onFrame(dt => {
     rush = Math.max(0, rush - dt); office.pace(rush && !calm ? 5 : 1);
-    const h = office.hour(), now = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h * 60 % 60)).padStart(2, '0')}`;
+    const h = office.hour() - 3 * (1 - rise.value), now = // the clock runs up to the hour while the house is built
+      `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h * 60 % 60)).padStart(2, '0')}`;
     if (shown !== now) time.textContent = shown = now;
     tags.write(office);
     stage.classList.add('ready');
