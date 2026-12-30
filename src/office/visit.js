@@ -13,10 +13,10 @@ const JOB = [ // who is at it, what the page says, how many seconds it stays
 
 const WHOLE = { near: 0, yaw: .42, pitch: .66 };
 
-export function openVisit(stage, calm) {
+export async function openVisit(stage, calm) {
   const $ = s => stage.querySelector(s), clock = $('input'), now = $('output'), say = $('.story'), go = $('.go'), marks = [...stage.querySelectorAll('.marks button')];
   const intro = say.textContent, ask = go.textContent;
-  const tags = nameTags($('.people'), () => states()), office = createOffice({ canvas: $('canvas'), room: $('.room'), team: TEAM, calm });
+  const office = await createOffice({ canvas: $('canvas'), room: $('.room'), team: TEAM, calm }), tags = nameTags($('.people'), () => states());
   let step = -1, left = 0, rush = 0, phase = '';
 
   function states() {

@@ -2,9 +2,9 @@
 import * as THREE from 'three';
 import { BACK as B, BAR, COFFEE, DINING, E, FRONT, HALL, ISLAND, KITCHEN, L, LIVING, MEETING, PIANO, RISE, ROOMS, SOLID, TV, WALLS, WING, level } from './plan.js';
 import { house } from './house.js';
-import { details, fringe } from './details.js';
+import { details, fringe, suite } from './details.js';
 import { LAMP, place, studio, tvPicture } from './studio.js';
-import { coat, FEEL, shade, ball, box, glow, pill, ring, solid, tube } from './shapes.js';
+import { breathe, coat, paint, FEEL, shade, ball, box, glow, pill, ring, solid, tube } from './shapes.js';
 
 const WALL = '#f6ecde', TRIM = '#e9b994', WOOD = '#dcb482', WOOD2 = '#c4955f', WHITE = '#f5f1ea', METAL = '#9a9cab', BRASS = '#e2b36a', MARBLE = '#f3efe8', DARK = '#27433f', LEAF = ['#2f7d55', '#3b9565', '#276b48'];
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];
@@ -124,33 +124,37 @@ function meetingRoom() {
   return out;
 }
 
-export function buildRoom() {
+export async function buildRoom() {
   floorShade();
   const g = new THREE.Group(), out = [floor()], backWall = [], leftWall = [];
-  ROOMS.forEach((r, i) => {
-    const [tone, , , accent] = STYLE[i], back = r.z[0] === B, cz = (r.z[0] + r.z[1]) / 2, panel = '#e9d8be', up = level(r.bed);
+  const furniture = i => { const r = ROOMS[i]; return lift([desk(r.desk, '#fbf5ea'), bed(r.bed, STYLE[i]), studio(r, STYLE[i][3]), place(OWN[i]([0, 0]).flat(9), r.own, r.ownFace)], level(r.bed)); };
+  for (const [i, r] of ROOMS.entries()) {
+    await breathe(); const [tone, , , accent] = STYLE[i], back = r.z[0] === B, cz = (r.z[0] + r.z[1]) / 2, panel = '#e9d8be', up = level(r.bed);
     if (back) { backWall.push(lift([wall(r.x[0], r.x[1], B, { color: tone, wins: r.wins, curtain: '#fffaf0' }), box(7.5, .76, .02, panel, [r.x[0] + 3.75, .4, B + .012], [], 0)], RISE)); }
     else { const x = (r.x[0] + r.x[1]) / 2, z = HALL[1] + .11; out.push(box(6.46, .76, .03, panel, [x, .4, HALL[1] + .085], [], 0), box(6.46, .03, .04, BRASS, [x, .79, HALL[1] + .09], [], 0), box(.95, .62, .04, WOOD2, [r.x[0] + 3.95, 1.62, z], [], .01), box(.87, .54, .02, WHITE, [r.x[0] + 3.95, 1.62, z + .015], [], 0), ball(.5, accent, [r.x[0] + 3.84, 1.6, z + .026], [.4, .3, .01]), ball(.5, '#f3d9b8', [r.x[0] + 4.1, 1.7, z + .03], [.28, .2, .01])); }
     // the side wall seen from inside this room
     if (r.x[0] === L) { leftWall.push(lift([wall(r.z[0], r.z[1], L, { turn: true, color: tone, wins: [[r.z[0] + 2.5, r.z[0] + 4]], curtain: '#fffaf0' }), box(.02, .76, 6, panel, [L + .012, .4, cz], [], 0)], up)); }
     else out.push(lift([box(.02, LOW - .02, 5.92, tone, [r.x[0] + .08, LOW / 2, cz], [], 0), box(.03, .7, 5.92, panel, [r.x[0] + .085, .36, cz], [], 0)], up));
-    out.push(lift([desk(r.desk, '#fbf5ea'), bed(r.bed, STYLE[i]), studio(r, accent), place(OWN[i]([0, 0]).flat(9), r.own, r.ownFace)], up));
-  });
+    if (!back) out.push(furniture(i));
+  }
   leftWall.push(lift(wall(HALL[0], HALL[1], L, { turn: true }), RISE), wall(LIVING, FRONT, L, { turn: true, wins: [[4.1, 5.6], [6.2, 7.7]], curtain: '#d9c7ab' }));
   // the wall on the viewer's side of every studio is only knee-high, so you can look in
   for (const [a, b, c, d] of WALLS) { const y = level([a, (b + d) / 2 - .01]), h = b === HALL[1] && b === d ? RISE - .3 : b === d && (b === HALL[0] || a < E && b === LIVING && a < 4 || a > E - .1 && b === LIVING) ? .4 : LOW, flat = b === HALL[1] && b === d; out.push(lift([box(c - a + .14, h, d - b + .14, WALL, [(a + c) / 2, h / 2, (b + d) / 2], [], 0), flat ? [] : box(c - a + .18, .06, d - b + .18, TRIM, [(a + c) / 2, h + .03, (b + d) / 2], [], 0)], flat ? 0 : y)); }
-  out.push(lift(rug((WING + L) / 2, (HALL[0] + HALL[1]) / 2, WING - L - 1, .95, '#d98f6b', '#f7e3c8'), RISE), house(), kitchen(), living(), meetingRoom());
+  out.push(lift(rug((WING + L) / 2, (HALL[0] + HALL[1]) / 2, WING - L - 1, .95, '#d98f6b', '#f7e3c8'), RISE));
+  for (const make of [house, kitchen, living, meetingRoom]) { await breathe(); out.push(make()); }
   // pictures and a brass line on the low walls you see from the living room
   for (const [a, b] of [[L, 2.4], [5.9, E]]) out.push(box(b - a, .025, .02, BRASS, [(a + b) / 2, .3, LIVING + .08], [], 0));
 
   // The two high outer walls, with what hangs on them, make way for a low wall when you look from behind them. They keep their shadow, so the light stays the same.
   const hangs = p => { p.computeBoundingBox(); const b = p.boundingBox; return b.max.z < B + .15 && b.min.y > RISE + 1.2; }, parts = out.flat(Infinity);
-  g.add(solid(parts.filter(p => !hangs(p))));
-  const small = details(STYLE).flat(Infinity), bits = solid(small.filter(p => !hangs(p))); bits.castShadow = false; g.add(bits); // too small for a shadow you would see, and half the work
+  const high = [0, 1].map(() => coat(paint.clone())), put = (list, material) => { const m = solid(list, material); g.add(m); return m; };
+  const add = async (list, shadow) => { for (let i = 0; i < list.length; i += 400) { await breathe(); put(list.slice(i, i + 400)).castShadow = shadow; } };
+  await add(parts.filter(p => !hangs(p)), true); await breathe();
+  const small = [ROOMS.map((r, i) => r.z[0] === B ? [] : suite(STYLE, i)), details()].flat(Infinity); await add(small.filter(p => !hangs(p)), false); // too small for a shadow you would see, and half the work
   parts.push(...small.filter(hangs));
-  const high = [[...backWall, parts.filter(hangs)], leftWall].map(p => { const m = solid(p); m.material = coat(m.material.clone()); g.add(m); return m; });
+  put([...backWall, parts.filter(hangs)], high[0]); put(leftWall, high[1]);
   const low = [[[WING - L + .3, .16, (WING + L) / 2, B - .08, RISE]], [[.16, HALL[1] - B + .16, L - .08, (HALL[1] + B) / 2, RISE], [.16, FRONT - HALL[1] + .15, L - .08, (FRONT + HALL[1]) / 2, 0]]].map(list => { const m = solid(list.map(([w, d, x, z, y]) => [box(w, LOW, d, '#f2ebde', [x, y + LOW / 2, z], [], 0), box(w + .04, .06, d + .04, TRIM, [x, y + LOW + .03, z], [], 0)])); m.castShadow = false; g.add(m); return m; });
-  const panes = [], glass = new THREE.MeshBasicMaterial({ transparent: true, opacity: .5 });
+  const panes = [], glass = new THREE.MeshBasicMaterial({ transparent: true, opacity: .5 }), clear = new THREE.MeshBasicMaterial({ color: '#cfe6ec', transparent: true, opacity: .3, side: THREE.DoubleSide });
   for (const r of ROOMS) if (r.z[0] === B) for (const [from, to] of r.wins) { const a = (from + to) / 2, w = to - from; const m = panes[panes.length] = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.2), glass); m.position.set(a, RISE + 1.45, B - .1); g.add(m); }
   // doors: closed unless somebody is passing; the meeting room has two leaves
   const doors = ROOMS.map((r, i) => { const p = new THREE.Group(), w = r.door[1] - r.door[0] - .02; p.position.set(r.door[0] + .01, level(r.bed), r.doorZ); p.add(solid([box(w, LOW - .03, .06, STYLE[i][2], [w / 2, LOW / 2, 0], [], .015), box(w - .3, .4, .07, STYLE[i][0], [w / 2, .85, 0], [], .02), ball(.04, BRASS, [w - .1, .62, .06]), ball(.04, BRASS, [w - .1, .62, -.06]), box(.06, .16, .075, BRASS, [w - .1, .62, 0], [], .01), box(w - .3, .34, .074, STYLE[i][3], [w / 2, .32, 0], [], .02), ...[.2, 1.05].map(y => tube(.018, .018, .1, BRASS, [.01, y, .035])), box(.26, .09, .085, '#fbfaf6', [w / 2, 1.14, 0], [], .008), box(.05, .05, .09, STYLE[i][3], [w / 2 - .08, 1.14, 0], [], 0), box(.11, .018, .09, INKY, [w / 2 + .03, 1.14, 0], [], 0)])); g.add(p); return { p, mid: (r.door[0] + r.door[1]) / 2, z: r.doorZ, into: 1, open: 0 }; });
@@ -168,13 +172,21 @@ export function buildRoom() {
   for (const [k, x] of MEETING.door.entries()) { // glass in a wooden frame
     const p = new THREE.Group(), w = .74, s = k ? -1 : 1; p.position.set(x, 0, LIVING);
     p.add(solid([box(w, .1, .06, WOOD2, [s * w / 2, .08, 0], [], 0), box(w, .1, .06, WOOD2, [s * w / 2, LOW - .06, 0], [], 0), ...[.05, w - .05].map(o => box(.09, LOW - .03, .06, WOOD2, [s * o, LOW / 2, 0], [], 0)), box(.03, .34, .12, BRASS, [s * (w - .05), .7, 0], [], 0)]));
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(w - .16, LOW - .2), new THREE.MeshBasicMaterial({ color: '#cfe6ec', transparent: true, opacity: .3, side: THREE.DoubleSide })); pane.position.set(s * w / 2, LOW / 2, 0); p.add(pane); g.add(p);
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(w - .16, LOW - .2), clear); pane.position.set(s * w / 2, LOW / 2, 0); p.add(pane); g.add(p);
     doors.push({ p, mid: (MEETING.door[0] + MEETING.door[1]) / 2, z: LIVING, into: s, open: 0 });
   }
   const [mx, mz] = MEETING.screen, slide = new THREE.Group(); slide.visible = false; g.add(slide); // what is on the screen while they meet
   slide.add(glow([box(.01, 1.18, 2.28, '#f4f1ea', [mx + .04, 1.25, mz], [], 0)], '#f4f1ea'), glow([box(.01, .1, 1, '#24455a', [mx + .05, 1.66, mz + .45], [], 0), ...[0, 1, 2].map(k => box(.01, .05, .8 - k * .15, '#24455a', [mx + .05, 1.42 - k * .14, mz + .55 + k * .075], [], 0))], '#24455a'), glow([.3, .5, .42, .75].map((h, k) => box(.01, h, .16, '#fff', [mx + .05, .78 + h / 2, mz - .2 - k * .23], [], 0)), '#e5822f'));
-  return { group: g, present: on => { slide.visible = on; }, cover: (i, on, t) => { covers[i].visible = on; covers[i].scale.y = 1 + Math.sin(t * 1.2) * .018; },
-    face(look) { [look.z, look.x].forEach((from, i) => { const seen = from > 0; high[i].material.colorWrite = high[i].material.depthWrite = seen; low[i].visible = !seen; }); for (const m of panes) m.visible = look.z > 0; },
+  // Everything upstairs that is not a wall. It comes after the rest, so the page can start building downstairs.
+  async function upstairs() {
+    for (const [i, r] of ROOMS.entries()) if (r.z[0] === B) for (const [make, shadow] of [[furniture, true], [k => suite(STYLE, k), false]]) {
+      await breathe(); const list = make(i).flat(Infinity), hung = list.filter(hangs); await breathe();
+      put(list.filter(p => !hung.includes(p))).castShadow = shadow; if (hung.length) put(hung, high[0]);
+    }
+  }
+  return { group: g, upstairs, present: on => { slide.visible = on; }, cover: (i, on, t) => { covers[i].visible = on; covers[i].scale.y = 1 + Math.sin(t * 1.2) * .018; },
+    face(look) { [look.z, look.x].forEach((from, i) => { const seen = from > 0; high[i].colorWrite = high[i].depthWrite = seen; low[i].visible = !seen; }); for (const m of panes) m.visible = look.z > 0; },
+    panes(much) { glass.opacity = .5 * much; clear.opacity = .3 * much; },
     glass(color, dark) { glass.color.set(color); for (const n of night) n.l.visible = dark > 0; }, // no lamp costs anything by day
     // awake: per suite, whether its owner is up and in it; late: whether the living room is lit
     tick(t, dt, busy, people, tv, dark, awake, late, watching) {

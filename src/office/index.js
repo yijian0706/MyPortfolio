@@ -48,10 +48,10 @@ export function nameTags(box, changed) {
   return tags;
 }
 
-export function openOffice(stage, calm) {
-  const $ = s => stage.querySelector(s), [time, place] = $('.hud').children, tags = nameTags($('.people'), () => states());
+export async function openOffice(stage, calm) {
+  const $ = s => stage.querySelector(s), [time, place] = $('.hud').children;
   let phase = '', rush = 0, shown = '';
-  const office = createOffice({ canvas: $('canvas'), room: $('.room'), team: TEAM, calm });
+  const office = await createOffice({ canvas: $('canvas'), room: $('.room'), team: TEAM, calm }), tags = nameTags($('.people'), () => states());
   function states() {
     const { meeting, busy, now } = plan(office.hour());
     if (now !== phase) { if (phase) rush = 7; phase = now; } // fast forward while everyone walks to the next place

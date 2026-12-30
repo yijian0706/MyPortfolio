@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { asleep, sky, wishes } from './day.js';
 import { createPerson } from './person.js';
 import { buildRoom } from './room.js';
+import { box, breathe, glow, rise, solid } from './shapes.js';
 import { BACK, FRONT, HALL, L, LIVING, MEETING, PRIVATE, RISE, ROOMS, SPOTS, WING, level, route, walkable } from './plan.js';
 
 // What someone does when there is no work. where = desk, own and chair are in their own room, the rest is shared; cup = only while holding a coffee.
@@ -38,7 +39,7 @@ const TALK = ['barA', 'barB'];
 const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], away = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const turnTo = (a, b, max) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return a + Math.max(-max, Math.min(max, d)); };
 
-export function createOffice({ canvas, room, team, calm }) {
+export async function createOffice({ canvas, room, team, calm }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 80), look = new THREE.Vector3(0, 0, 1);
@@ -51,13 +52,14 @@ export function createOffice({ canvas, room, team, calm }) {
   const sun = new THREE.DirectionalLight('#ffe9c8', 2.5); sun.position.set(-9, 11.5, 5.5); sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 3; sun.shadow.intensity = .8;
   Object.assign(sun.shadow.camera, { left: -17, right: 21, top: 21, bottom: -15, near: 1, far: 44 }); scene.add(sun);
   const ground0 = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ color: '#25364a', opacity: .2 })); ground0.rotation.x = -Math.PI / 2; ground0.position.y = -.42; ground0.receiveShadow = true; scene.add(ground0);
-  const set = buildRoom(); scene.add(set.group);
+  for (const m of [solid([box(1, 1, 1, '#fff', [0, 0, 0])]), glow([box(1, 1, 1, '#fff', [0, 0, 0])], '#fff')]) renderer.compile(m, cam, scene); // the graphics card gets ready while we work out the house
+  const set = await buildRoom(); let whole = false; scene.add(set.group);
 
   // ---------- people
-  const people = team.map((a, i) => ({ a, desk: i })).filter(p => !p.a.room).map(p => {
-    const body = createPerson(p.a.id); scene.add(body.root);
-    return Object.assign(p, { body, pos: [0, 0], face: 0, way: [], spot: null, key: null, act: null, left: 0, y: 0, seated: 0, speed: 0, dist: 0, clock: rnd(0, 50), cup: false, busy: false, waiting: false, picked: false, hello: 0, partner: null, last: '', doing: '' });
-  });
+  const people = []; for (const p of team.map((a, i) => ({ a, desk: i })).filter(p => !p.a.room)) {
+    await breathe(); const body = createPerson(p.a.id); scene.add(body.root);
+    people.push(Object.assign(p, { body, pos: [0, 0], face: 0, way: [], spot: null, key: null, act: null, left: 0, y: 0, seated: 0, speed: 0, dist: 0, clock: rnd(0, 50), cup: false, busy: false, waiting: false, picked: false, hello: 0, partner: null, last: '', doing: '' }));
+  }
   // three letters z that rise from somebody asleep
   const letter = (() => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 64; x.font = '900 60px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 10; x.strokeStyle = '#24304f'; x.strokeText('z', 32, 28); x.fillStyle = '#fff'; x.fillText('z', 32, 28); return new THREE.CanvasTexture(c); })();
   for (const p of people) p.zs = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: letter, transparent: true, depthWrite: false })); s.visible = false; scene.add(s); return s; });
@@ -229,7 +231,15 @@ export function createOffice({ canvas, room, team, calm }) {
   }
   let before = 0, time = 0, odd = false;
   function step(dt) { time += dt; for (const p of people) { think(p); move(p, dt); } for (const p of people) show(p, dt); }
+  // the house goes up in four seconds, then its people and their names appear
+  const soft = (a, b) => { const u = clamp((rise.value - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+  function grow() {
+    sun.shadow.intensity = .8 * soft(.6, 1); set.panes(soft(.7, 1)); for (const p of people) p.body.root.scale.setScalar(Math.max(.001, soft(.76, .92)));
+    if (rise.value > .92) room.parentElement.classList.add('built');
+  }
+  rise.value = calm ? 1 : 0; grow();
   function draw(dt) {
+    if (rise.value < 1) { rise.value = Math.min(whole ? 1 : .39, rise.value + dt / 4); grow(); }
     if (time - litAt > 5) daylight();
     const h = hour(), own = [...ROOMS, MEETING].map((r, i) => people.some(p => (p.desk === i || r === MEETING) && !p.lying && p.pos[0] > r.x[0] && p.pos[0] < r.x[1] && p.pos[1] > r.z[0] && p.pos[1] < r.z[1]));
     set.present(people.some(p => p.act === TABLE6 && p.seated > .9));
@@ -238,18 +248,20 @@ export function createOffice({ canvas, room, team, calm }) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(room);
   function loop(now) { // 30 pictures a second, 60 while you drag, fewer while you work in another window, none when the tab is hidden
     requestAnimationFrame(loop);
-    if (!seen || now - before < (hands.size || moving ? 12 : calm ? 500 : document.hasFocus() ? 31 : 48)) return;
+    if (!seen || now - before < (hands.size || moving || rise.value < 1 ? 12 : calm ? 500 : document.hasFocus() ? 31 : 48)) return;
     const dt = Math.min(.1, (now - before) / 1000); before = now;
     if (sharp > 1 && document.hasFocus() && (late = Math.max(0, late + (dt > .06 ? 1 : -.5))) > 40) { sharp = 1; size = [0, 0]; } // a slow computer draws fewer dots instead of stuttering
     for (let i = 0; i < pace; i++) step(dt);
     draw(dt); onFrame(dt);
   }
   let started = false, pace = 1;
+  const upstairs = () => set.upstairs().then(() => { whole = true; }); if (calm) await upstairs();
+  await renderer.compileAsync(scene, cam); // the graphics card gets ready without holding up the page
   return {
     // states: { id: { busy, waiting, picked } }
     set(states) {
       for (const p of people) { const s = states[p.a.id]; if (s.picked && !p.picked) p.hello = 2.2; Object.assign(p, s); }
-      if (!started) { started = true; for (const p of people) { think(p); } for (const p of people) place(p); requestAnimationFrame(loop); }
+      if (!started) { started = true; for (const p of people) { think(p); } for (const p of people) place(p); requestAnimationFrame(loop); if (!calm) upstairs(); }
     },
     doing: id => people.find(p => p.a.id === id)?.doing || '',
     onFrame: f => { onFrame = f; },

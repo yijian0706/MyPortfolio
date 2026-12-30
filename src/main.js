@@ -49,9 +49,12 @@ if (hero) new IntersectionObserver(([e]) => document.body.classList.toggle('past
 // Without WebGL the big words stay as plain text.
 for (const box of $$('.glass')) near(box, () => import('./glass.js').then(m => m.glass(box, calm)).catch(console.error));
 
+// Working out the house keeps the computer busy for a moment, so the page is painted first.
+const painted = new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+
 // The home page is one day in the office. Without WebGL the sections stand on a plain background.
-if ($('.stage')) import('./office/index.js').then(m => m.openOffice($('.stage'), calm)).catch(console.error);
+if ($('.stage')) Promise.all([import('./office/index.js'), painted]).then(([m]) => m.openOffice($('.stage'), calm)).catch(console.error);
 
 // The AI office page. Without WebGL a picture of the house takes its place.
-if ($('.visit')) import('./office/visit.js').then(m => m.openVisit($('.visit'), calm)).catch(e => { console.error(e); $('.visit').classList.add('flat', 'close'); $('.visit img').hidden = false; });
+if ($('.visit')) Promise.all([import('./office/visit.js'), painted]).then(([m]) => m.openVisit($('.visit'), calm)).catch(e => { console.error(e); $('.visit').classList.add('flat', 'close'); $('.visit img').hidden = false; });
 if ($('.walkway')) near($('.walkway'), () => import('./office/map.js').then(m => m.openMap($('.walkway'), calm)));

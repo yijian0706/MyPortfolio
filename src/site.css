@@ -60,10 +60,10 @@ svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; strok
 .stage { position: fixed; inset: 0; height: 100lvh; background: radial-gradient(75rem 48rem at 66% 48%, var(--near), var(--far)) }
 .room { --col: 34rem; isolation: isolate; position: absolute; inset: 0; padding: 5rem 2rem 3rem calc(max(var(--edge), 50vw - 37.5rem) + var(--col) + 2rem); touch-action: pan-y; user-select: none; cursor: grab }
 .room:active { cursor: grabbing }
-.room canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s }
+.room canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s }
 .ready canvas { opacity: 1 }
 .people { opacity: 0; transition: opacity .4s }
-.ready .people { opacity: 1 }
+.built .people { opacity: 1 }
 .who { position: absolute; left: 0; top: 0; width: calc(var(--body) * .64); height: var(--body); margin-left: calc(var(--body) * -.32); padding: 0; touch-action: pan-y }
 .tag { position: absolute; bottom: calc(100% + .25rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: 15rem; padding: .1875rem .75rem; border-radius: .75rem; background: #fff; color: var(--ink); font-size: .875rem; line-height: 1.35; text-align: center }
 .tag b { display: block; font-weight: 600 }

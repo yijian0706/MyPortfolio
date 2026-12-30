@@ -41,16 +41,14 @@ function atBed([x, z], [, rug, fabric, accent]) {
 const socket = (x, y, z) => [box(.09, .09, .012, PAPER, [x, y, z], [], 0), pair(s => box(.01, .022, .015, INK, [x + s * .015, y, z], [], 0))];
 const clock = (x, y, z, h, m) => [tube(.13, .13, .03, BRASS, [x, y, z], FLAT, 26), tube(.115, .115, .034, PAPER, [x, y, z], FLAT, 26), many(12, k => box(.007, .02, .006, INK, [x + Math.sin(k * .5236) * .097, y + Math.cos(k * .5236) * .097, z + .018], [0, 0, -k * .5236], 0)), [[h, .055, .012], [m, .085, .008]].map(([a, l, w]) => box(w, l, .006, INK, [x + Math.sin(a) * l / 2, y + Math.cos(a) * l / 2, z + .021], [0, 0, -a], 0)), ball(.01, '#e04b40', [x, y, z + .023])];
 
-function suites(STYLE) {
-  return ROOMS.map((r, i) => {
-    const s = STYLE[i], back = r.z[0] === B, out = [atDesk(r.desk, s[3]), atBed(r.bed, s)];
+export function suite(STYLE, i) {
+    const r = ROOMS[i], s = STYLE[i], back = r.z[0] === B, out = [atDesk(r.desk, s[3]), atBed(r.bed, s)];
     // door frame, mat in the hall, light switch
     out.push(r.door.map(x => box(.07, 1.3, .22, WOOD2, [x, .65, r.doorZ], [], 0)), [.68, .6].map((w, k) => box(w, .012 + k * .006, .3 - k * .08, k ? s[1] : s[2], [(r.door[0] + r.door[1]) / 2, -.022, r.doorZ + .28], [], 0)));
     if (back) { // potted herbs on the sills, ties round the curtains, a panel under the brass line
       for (const [a, b] of r.wins) out.push([.32, .68].map((u, k) => { const x = a + (b - a) * u; return [tube(.045, .035, .075, k ? '#e4744f' : PAPER, [x, .918, B + .07], [], 14), many(4, n => ball(.03, ['#3b9565', '#7da850'][k], [x + (n - 1.5) * .024, .975 + n % 2 * .03, B + .065], [.55, 1.4, .55], [0, 0, (1.5 - n) * .3]))]; }), [a - .06, b + .06].map(x => box(.31, .045, .13, s[3], [x, 1.12, B + .045], [], 0)));
     }
     return lift(out, level(r.bed));
-  });
 }
 function hall() {
   const out = [], z = HALL[0] + .08; // the long wall you see behind the corridor
@@ -105,4 +103,4 @@ function meetingBits() {
   out.push(many(3, k => ball(.014, ['#e04b40', '#5dffa0', PAPER][k], [bx - .57 + k * .06, 1.05, bz - .145])), box(.2, .03, .1, METAL, [bx - .5, .78, bz - .17], [], 0), tube(.13, .1, .015, PAPER, [bx + .2, .76, bz], [], 22), many(6, k => tube(.032, .032, .014, ['#c98a4b', '#8a5a34'][k % 2], [bx + .2 + Math.cos(k * 1.05) * .065, .776, bz + Math.sin(k * 1.05) * .065], [0, 0, .12], 12)), pair(s => box(.16, .02, .025, BRASS, [bx + s * .42, .56, bz - .25], [], 0)));
   return out;
 }
-export const details = STYLE => [suites(STYLE), hall(), kitchenBits(), livingBits(), meetingBits()];
+export const details = () => [hall(), kitchenBits(), livingBits(), meetingBits()];
